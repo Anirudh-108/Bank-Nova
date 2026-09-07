@@ -1,0 +1,188 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #000000;
+  --foreground: hsl(213, 31%, 91%);
+  --card: #000000;
+  --card-foreground: hsl(213, 31%, 91%);
+  --popover: #000000;
+  --popover-foreground: hsl(215, 20.2%, 65.1%);
+  --primary: hsl(217, 91%, 60%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: #000000;
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --muted: #000000;
+  --muted-foreground: hsl(215.4, 16.3%, 56.9%);
+  --accent: #000000;
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 62.8%, 50%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(216, 34%, 17%);
+  --input: hsl(216, 34%, 17%);
+  --ring: hsl(217, 91%, 60%);
+  --radius: 0.5rem;
+  --font-sans: "Outfit", system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    @apply min-h-full bg-black text-foreground;
+    font-family: var(--font-sans);
+    background-color: #000000;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: #000000;
+  }
+
+  .financial-grid-bg {
+    background-color: #000000;
+    background-image:
+      linear-gradient(
+        0deg,
+        transparent 24%,
+        hsl(216, 34%, 17%, 0.25) 25%,
+        hsl(216, 34%, 17%, 0.25) 26%,
+        transparent 27%,
+        transparent 74%,
+        hsl(216, 34%, 17%, 0.25) 75%,
+        hsl(216, 34%, 17%, 0.25) 76%,
+        transparent 77%,
+        transparent
+      ),
+      linear-gradient(
+        90deg,
+        transparent 24%,
+        hsl(216, 34%, 17%, 0.25) 25%,
+        hsl(216, 34%, 17%, 0.25) 26%,
+        transparent 27%,
+        transparent 74%,
+        hsl(216, 34%, 17%, 0.25) 75%,
+        hsl(216, 34%, 17%, 0.25) 76%,
+        transparent 77%,
+        transparent
+      );
+    background-size: 60px 60px;
+  }
+
+  .feature-card-dark {
+    background: #000000;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card-dark::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(18, 92%, 60%, 0.1),
+      transparent
+    );
+    transition: left 0.5s;
+  }
+
+  .feature-card-dark:hover::before {
+    left: 100%;
+  }
+
+  .feature-card-dark:hover {
+    transform: translateY(-4px);
+    border-color: hsl(15, 92%, 60%, 0.5);
+    box-shadow: 0 20px 40px -10px hsl(24, 92%, 60%, 0.2);
+  }
+
+  .fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    135deg,
+    rgba(161, 161, 170, 0.6),
+    rgba(161, 161, 170, 0.8)
+  );
+  border-radius: 8px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(161, 161, 170, 0.7) rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Google Identity Services button — keep iframe visible on dark cards */
+div[id^="gsi_"] iframe,
+iframe[src*="accounts.google.com"] {
+  min-height: 44px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}

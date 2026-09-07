@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:auth_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+  h2:
+    console:
+      enabled: false
+
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+banknova:
+  redis:
+    enabled: false
+  oauth2:
+    google:
+      enabled: false
+      client-id: ""
+      client-secret: ""
+  security:
+    jwt:
+      secret: dGVzdC1zZWNyZXQta2V5LWZvci1hdXRoLXNlcnZpY2UtdGVzdHMtMjU2Yml0cw==
+      access-token-expiration-ms: 900000
+      refresh-token-expiration-ms: 604800000
