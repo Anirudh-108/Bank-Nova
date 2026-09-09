@@ -1,22 +1,37 @@
 import { Link, useLocation } from "wouter";
 import { LogOut, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
+import { homePathFor } from "@/lib/authPaths";
 import { cn } from "@/lib/utils";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/dashboard", label: "Dashboard" },
-];
 
 export function Navigation() {
   const [location] = useLocation();
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
 
-  if (location === "/login" || location === "/register") return null;
+  const links = useMemo(() => {
+    const items = [{ href: "/", label: "Home" }];
+    if (user) {
+      items.push({
+        href: homePathFor(user),
+        label: user.role === "ADMIN" ? "Admin" : "Dashboard",
+      });
+    } else {
+      items.push({ href: "/dashboard", label: "Dashboard" });
+    }
+    return items;
+  }, [user]);
+
+  if (
+    location === "/login" ||
+    location === "/register" ||
+    location === "/oauth/callback"
+  ) {
+    return null;
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-800 bg-black">

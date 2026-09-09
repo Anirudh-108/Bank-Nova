@@ -172,7 +172,7 @@ export default function DashboardPage() {
     <div className="mx-auto min-h-screen max-w-6xl bg-black px-4 py-8">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm text-[#FF5A48]">Dashboard</p>
+          <p className="text-sm text-[#FF5A48]">Customer dashboard</p>
           <h1 className="font-outfit text-3xl font-semibold text-white">
             Hello, {user?.fullName}
           </h1>

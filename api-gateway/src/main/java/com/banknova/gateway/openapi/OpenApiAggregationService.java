@@ -4,17 +4,23 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.time.Duration;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class OpenApiAggregationService {
+
+    private static final Logger log = LoggerFactory.getLogger(OpenApiAggregationService.class);
+    private static final Duration FETCH_TIMEOUT = Duration.ofSeconds(5);
 
     private final WebClient webClient;
     private final ObjectMapper objectMapper;
@@ -49,7 +55,14 @@ public class OpenApiAggregationService {
         return Flux.fromIterable(specUrls)
                 .concatMap(this::fetchSpec)
                 .collectList()
-                .map(specs -> OpenApiSpecMerger.merge(objectMapper, specs, gatewayPort))
+                .flatMap(specs -> {
+                    if (specs.isEmpty()) {
+                        return Mono.error(new IllegalStateException(
+                                "Failed to fetch OpenAPI specs from all downstream services"
+                        ));
+                    }
+                    return Mono.just(OpenApiSpecMerger.merge(objectMapper, specs, gatewayPort));
+                })
                 .map(this::writeJson);
     }
 
@@ -58,8 +71,10 @@ public class OpenApiAggregationService {
                 .uri(url)
                 .retrieve()
                 .bodyToMono(String.class)
+                .timeout(FETCH_TIMEOUT)
                 .map(this::readTree)
-                .onErrorMap(ex -> new IllegalStateException("Failed to fetch OpenAPI spec from " + url, ex));
+                .doOnError(ex -> log.warn("Skipping OpenAPI spec from {}: {}", url, ex.toString()))
+                .onErrorResume(ex -> Mono.empty());
     }
 
     private JsonNode readTree(String json) {

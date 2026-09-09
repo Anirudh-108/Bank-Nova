@@ -22,5 +22,5 @@ public class GoogleOAuthProperties {
     private String clientSecret = "";
 
     /** Where to send the user after successful Google redirect login. */
-    private String frontendRedirectUrl = "http://localhost:3000/oauth/callback";
+    private String frontendRedirectUrl = "http://localhost:5173/oauth/callback";
 }

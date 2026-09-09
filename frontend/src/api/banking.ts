@@ -27,7 +27,9 @@ export const authApi = {
       "/api/v1/auth/login",
       payload,
     );
-    if (data.success && data.data) tokenStore.set(data.data);
+    if (data.success && data.data?.accessToken && data.data?.refreshToken) {
+      tokenStore.set(data.data);
+    }
     return data;
   },
 
@@ -36,7 +38,9 @@ export const authApi = {
       "/api/v1/auth/google",
       { idToken },
     );
-    if (data.success && data.data) tokenStore.set(data.data);
+    if (data.success && data.data?.accessToken && data.data?.refreshToken) {
+      tokenStore.set(data.data);
+    }
     return data;
   },
 
@@ -120,6 +124,12 @@ export const loansApi = {
     const { data } = await api.get<ApiResponse<Loan[]>>("/api/v1/loans");
     return data;
   },
+  get: async (loanId: string) => {
+    const { data } = await api.get<ApiResponse<Loan>>(
+      `/api/v1/loans/${loanId}`,
+    );
+    return data;
+  },
   apply: async (payload: {
     amount: number;
     tenureMonths: number;
@@ -128,6 +138,47 @@ export const loansApi = {
     const { data } = await api.post<ApiResponse<Loan>>(
       "/api/v1/loans",
       payload,
+    );
+    return data;
+  },
+  approve: async (loanId: string) => {
+    const { data } = await api.post<ApiResponse<Loan>>(
+      `/api/v1/loans/${loanId}/approve`,
+    );
+    return data;
+  },
+  reject: async (loanId: string) => {
+    const { data } = await api.post<ApiResponse<Loan>>(
+      `/api/v1/loans/${loanId}/reject`,
+    );
+    return data;
+  },
+};
+
+export type AuditEvent = {
+  id: number;
+  eventType: string;
+  actorUserId: number;
+  resourceType: string;
+  resourceId: string;
+  payload: string;
+  createdAt: string;
+};
+
+export const adminApi = {
+  audit: async () => {
+    const { data } = await api.get<ApiResponse<AuditEvent[]>>("/api/v1/audit");
+    return data;
+  },
+  freezeAccount: async (accountNumber: string) => {
+    const { data } = await api.post<ApiResponse<Account>>(
+      `/api/v1/accounts/${accountNumber}/freeze`,
+    );
+    return data;
+  },
+  unfreezeAccount: async (accountNumber: string) => {
+    const { data } = await api.post<ApiResponse<Account>>(
+      `/api/v1/accounts/${accountNumber}/unfreeze`,
     );
     return data;
   },

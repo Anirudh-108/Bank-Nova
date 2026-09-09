@@ -1,17 +1,30 @@
 import { useEffect, type ReactNode } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/context/AuthContext";
+import { homePathFor } from "@/lib/authPaths";
 
-export function ProtectedRoute({ children }: { children: ReactNode }) {
+export function ProtectedRoute({
+  children,
+  roles,
+}: {
+  children: ReactNode;
+  /** If set, user must have one of these roles. */
+  roles?: string[];
+}) {
   const { user, loading } = useAuth();
   const [, setLocation] = useLocation();
 
   useEffect(() => {
-    if (!loading && !user) {
+    if (loading) return;
+    if (!user) {
       localStorage.setItem("redirectAfterLogin", window.location.pathname);
       setLocation("/login");
+      return;
     }
-  }, [loading, user, setLocation]);
+    if (roles && !roles.includes(user.role)) {
+      setLocation(homePathFor(user));
+    }
+  }, [loading, user, roles, setLocation]);
 
   if (loading) {
     return (
@@ -22,5 +35,6 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
   }
 
   if (!user) return null;
+  if (roles && !roles.includes(user.role)) return null;
   return <>{children}</>;
 }

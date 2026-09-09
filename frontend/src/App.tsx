@@ -2,9 +2,11 @@ import { Route, Switch } from "wouter";
 import { Navigation } from "@/components/Navigation";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { AuthProvider } from "@/context/AuthContext";
+import AdminDashboardPage from "@/pages/AdminDashboard";
 import DashboardPage from "@/pages/Dashboard";
 import LandingPage from "@/pages/Landing";
 import LoginPage from "@/pages/Login";
+import OAuthCallbackPage from "@/pages/OAuthCallback";
 import RegisterPage from "@/pages/Register";
 
 export default function App() {
@@ -16,9 +18,15 @@ export default function App() {
           <Route path="/" component={LandingPage} />
           <Route path="/login" component={LoginPage} />
           <Route path="/register" component={RegisterPage} />
+          <Route path="/oauth/callback" component={OAuthCallbackPage} />
           <Route path="/dashboard">
-            <ProtectedRoute>
+            <ProtectedRoute roles={["CUSTOMER"]}>
               <DashboardPage />
+            </ProtectedRoute>
+          </Route>
+          <Route path="/admin">
+            <ProtectedRoute roles={["ADMIN"]}>
+              <AdminDashboardPage />
             </ProtectedRoute>
           </Route>
           <Route>

@@ -10,12 +10,13 @@ import {
 import { authApi } from "@/api/banking";
 import { tokenStore } from "@/api/client";
 import type { UserProfile } from "@/api/types";
+import { captureOAuthTokensFromUrl } from "@/lib/authPaths";
 
 type AuthContextValue = {
   user: UserProfile | null;
   loading: boolean;
   setUser: (user: UserProfile | null) => void;
-  refreshProfile: () => Promise<void>;
+  refreshProfile: () => Promise<UserProfile | null>;
   logout: () => Promise<void>;
 };
 
@@ -25,31 +26,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const refreshProfile = useCallback(async () => {
+  const refreshProfile = useCallback(async (): Promise<UserProfile | null> => {
     if (!tokenStore.getAccess()) {
       setUser(null);
-      return;
+      return null;
     }
     const res = await authApi.me();
     if (res.success && res.data) {
       setUser(res.data);
-    } else {
-      tokenStore.clear();
-      setUser(null);
+      return res.data;
     }
+    tokenStore.clear();
+    setUser(null);
+    return null;
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
     (async () => {
       try {
-        await refreshProfile();
+        captureOAuthTokensFromUrl();
+        const profile = await refreshProfile();
+        if (cancelled) return;
+        if (!profile && !tokenStore.getAccess()) {
+          setUser(null);
+        }
       } catch {
-        tokenStore.clear();
-        setUser(null);
+        if (!cancelled) {
+          tokenStore.clear();
+          setUser(null);
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     })();
+    return () => {
+      cancelled = true;
+    };
   }, [refreshProfile]);
 
   useEffect(() => {

@@ -17,8 +17,9 @@ export const tokenStore = {
   },
 };
 
+/** Empty string = Vite proxy to gateway; override with VITE_API_BASE_URL if needed. */
 export const api = axios.create({
-  baseURL: "",
+  baseURL: import.meta.env.VITE_API_BASE_URL ?? "",
   timeout: 30000,
   headers: { "Content-Type": "application/json" },
 });
@@ -33,16 +34,32 @@ api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 
 let refreshPromise: Promise<string | null> | null = null;
 
+function refreshUrl() {
+  const base = (api.defaults.baseURL || "").replace(/\/$/, "");
+  return `${base}/api/v1/auth/refresh`;
+}
+
+function isAuthAnonymousPath(url?: string) {
+  if (!url) return false;
+  return (
+    url.includes("/api/v1/auth/login") ||
+    url.includes("/api/v1/auth/register") ||
+    url.includes("/api/v1/auth/google") ||
+    url.includes("/api/v1/auth/refresh")
+  );
+}
+
 async function refreshAccessToken(): Promise<string | null> {
   const refreshToken = tokenStore.getRefresh();
   if (!refreshToken) return null;
 
   try {
     const { data } = await axios.post<ApiResponse<AuthTokens>>(
-      "/api/v1/auth/refresh",
+      refreshUrl(),
       { refreshToken },
+      { headers: { "Content-Type": "application/json" } },
     );
-    if (data.success && data.data) {
+    if (data.success && data.data?.accessToken) {
       tokenStore.set(data.data);
       return data.data.accessToken;
     }
@@ -58,7 +75,12 @@ api.interceptors.response.use(
     const original = error.config as InternalAxiosRequestConfig & {
       _retry?: boolean;
     };
-    if (error.response?.status === 401 && original && !original._retry) {
+    if (
+      error.response?.status === 401 &&
+      original &&
+      !original._retry &&
+      !isAuthAnonymousPath(original.url)
+    ) {
       original._retry = true;
       refreshPromise ??= refreshAccessToken().finally(() => {
         refreshPromise = null;

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { GoogleLogin } from "@react-oauth/google";
@@ -12,20 +12,46 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { homePathFor } from "@/lib/authPaths";
 
 export default function LoginPage() {
   const [, setLocation] = useLocation();
-  const { refreshProfile } = useAuth();
+  const { user, loading: authLoading, refreshProfile } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    if (!authLoading && user) {
+      setLocation(homePathFor(user));
+    }
+  }, [authLoading, user, setLocation]);
+
   async function afterAuth() {
-    await refreshProfile();
+    const profile = await refreshProfile();
+    if (!profile) {
+      throw new Error("Login succeeded but session could not be established");
+    }
     const redirect = localStorage.getItem("redirectAfterLogin");
     localStorage.removeItem("redirectAfterLogin");
-    setLocation(redirect && redirect !== "/login" ? redirect : "/dashboard");
+    const fallback = homePathFor(profile);
+    const safeRedirect =
+      redirect &&
+      redirect !== "/login" &&
+      redirect !== "/register" &&
+      redirect !== "/oauth/callback"
+        ? redirect
+        : fallback;
+    // Role mismatch: e.g. customer bookmarking /admin
+    if (
+      (safeRedirect.startsWith("/admin") && profile.role !== "ADMIN") ||
+      (safeRedirect.startsWith("/dashboard") && profile.role === "ADMIN")
+    ) {
+      setLocation(fallback);
+      return;
+    }
+    setLocation(safeRedirect);
   }
 
   async function onSubmit(e: FormEvent) {
