@@ -1,6 +1,7 @@
 import { api, tokenStore } from "./client";
 import type {
   Account,
+  AiChatResponse,
   ApiResponse,
   AuthTokens,
   Loan,
@@ -151,6 +152,23 @@ export const loansApi = {
     const { data } = await api.post<ApiResponse<Loan>>(
       `/api/v1/loans/${loanId}/reject`,
     );
+    return data;
+  },
+};
+
+export const aiApi = {
+  chat: async (payload: { question: string; conversationId?: string }) => {
+    const { data } = await api.post<ApiResponse<AiChatResponse>>(
+      "/api/v1/ai/chat",
+      payload,
+      { timeout: 60000 },
+    );
+    return data;
+  },
+  reindex: async (force = false) => {
+    const { data } = await api.post<
+      ApiResponse<{ sourcesProcessed: number; chunksUpserted: number; message: string }>
+    >(`/api/v1/ai/admin/reindex?force=${force}`);
     return data;
   },
 };

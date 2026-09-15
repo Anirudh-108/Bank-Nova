@@ -1,6 +1,6 @@
 # BankNova Enterprise Banking Platform
 
-Microservices banking backend — **Stages 1–9 complete**. Ready for frontend development against the API Gateway.
+Microservices banking backend — **Stages 1–10 complete** (including Spring AI RAG Concierge).
 
 ## Architecture
 
@@ -13,10 +13,11 @@ Frontend / Swagger
    ├─ account-service       :8082
    ├─ transaction-service   :8083  (Kafka saga)
    ├─ notification-service  :8084  (notifications + audit)
-   └─ loan-service          :8085
+   ├─ loan-service          :8085
+   └─ ai-assistant-service  :8086  (Spring AI RAG + pgvector)
 ```
 
-Shared: `common-lib` (ApiResponse, JWT, Kafka events) · PostgreSQL · Kafka · Redis (optional)
+Shared: `common-lib` (ApiResponse, JWT, Kafka events) · PostgreSQL (+ pgvector for AI) · Kafka · Redis (optional)
 
 ## Prerequisites
 
@@ -33,6 +34,7 @@ CREATE DATABASE banknova_account;
 CREATE DATABASE banknova_transaction;
 CREATE DATABASE banknova_notification;
 CREATE DATABASE banknova_loan;
+CREATE DATABASE banknova_ai;
 ```
 
 ### Infra with Docker (optional but recommended)
@@ -41,7 +43,9 @@ CREATE DATABASE banknova_loan;
 docker compose up -d
 ```
 
-Starts Postgres (with DB init), Redis, and Kafka.
+Starts Postgres **with pgvector** (DB init including `banknova_ai`), Redis, and Kafka.
+
+> If you previously used plain `postgres:16` volumes, recreate once: `docker compose down -v` then `up -d` (wipes local DB data).
 
 ## Build & test
 
@@ -49,7 +53,7 @@ Starts Postgres (with DB init), Redis, and Kafka.
 mvn clean test
 ```
 
-## Run services (6 terminals, from project root)
+## Run services (7 terminals, from project root)
 
 Start **Kafka** first if you will test transfers/notifications.
 
@@ -74,13 +78,18 @@ mvn -pl notification-service spring-boot:run
 mvn -pl loan-service -am package -DskipTests
 mvn -pl loan-service spring-boot:run
 
-# 6 Gateway (last)
+# 6 AI Concierge (RAG) — requires OPENAI_API_KEY in ai-assistant-service/.env
+mvn -pl ai-assistant-service -am package -DskipTests
+mvn -pl ai-assistant-service spring-boot:run
+
+# 7 Gateway (last)
 mvn -pl api-gateway -am package -DskipTests
 mvn -pl api-gateway spring-boot:run
 ```
 
 **Unified Swagger:** http://localhost:8080/swagger-ui.html  
-**Frontend base URL:** `http://localhost:8080`
+**Frontend base URL:** `http://localhost:8080`  
+**AI Concierge UI:** http://localhost:5173/assistant (after login)
 
 ## Core API map (via gateway)
 
@@ -92,6 +101,7 @@ mvn -pl api-gateway spring-boot:run
 | Notifications | `GET /api/v1/notifications`, mark read |
 | Audit | `GET /api/v1/audit` (ADMIN) |
 | Loans | `POST/GET /api/v1/loans`, approve/reject (ADMIN) |
+| AI RAG | `POST /api/v1/ai/chat`, `POST /api/v1/ai/admin/reindex` (ADMIN) |
 
 All responses use `ApiResponse<T>` — see `documentation/API_RESPONSE.md`.
 
@@ -103,6 +113,14 @@ Guide: **`documentation/GOOGLE_OAUTH.md`**
 - SPA button: `POST /api/v1/auth/google` with Google ID token  
 - Redirect: `GET /oauth2/authorization/google` (needs `GOOGLE_OAUTH_ENABLED=true`)
 
+## AI Concierge (Spring AI RAG)
+
+Guide: **`documentation/STAGE10_AI_RAG.md`**
+
+- Put **`OPENAI_API_KEY`** in **`ai-assistant-service/.env`** (see `.env.example`)
+- Chat: `POST /api/v1/ai/chat` or UI **AI Concierge**
+- Knowledge docs live under `ai-assistant-service/src/main/resources/knowledge/`
+
 ## Frontend (React)
 
 ```bash
@@ -111,7 +129,7 @@ npm install
 npm run dev
 ```
 
-App: **http://localhost:5173** (proxies API to gateway `:8080`). Theme matches FinGenie (Outfit + `#FF5A48`). See `frontend/README.md`.
+App: **http://localhost:5173** (proxies API to gateway `:8080`). Light banking theme (Outfit + `#0B5CAD` / `#003B70`). See `frontend/README.md`.
 
 ## Quick happy path
 
@@ -134,6 +152,7 @@ App: **http://localhost:5173** (proxies API to gateway `:8080`). Theme matches F
 | 7 Fraud / Statement / Loan | ✅ |
 | 8 Observability (Prometheus) | ✅ |
 | 9 Docker infra + CI | ✅ |
-| **Frontend** | **Next** |
+| 10 AI Concierge (Spring AI RAG) | ✅ |
+| **Frontend** | ✅ (incl. AI Concierge UI) |
 
-Docs: `documentation/STAGE1.md` … `STAGE9.md`.
+Docs: `documentation/STAGE1.md` … `STAGE10_AI_RAG.md`.

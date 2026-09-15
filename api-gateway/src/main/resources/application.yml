@@ -58,6 +58,10 @@ spring:
           uri: ${banknova.services.loan-url}
           predicates:
             - Path=/api/v1/loans/**
+        - id: ai-assistant-service
+          uri: ${banknova.services.ai-url}
+          predicates:
+            - Path=/api/v1/ai/**
 
 server:
   port: 8080
@@ -86,6 +90,7 @@ banknova:
     transaction-url: http://localhost:8083
     notification-url: http://localhost:8084
     loan-url: http://localhost:8085
+    ai-url: http://localhost:8086
 
 springdoc:
   api-docs:

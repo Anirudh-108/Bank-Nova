@@ -13,14 +13,18 @@ export function Navigation() {
   const [open, setOpen] = useState(false);
 
   const links = useMemo(() => {
-    const items = [{ href: "/", label: "Home" }];
+    const items = [
+      { href: "/", label: "Home" },
+      { href: "/assistant", label: "AI Chat" },
+      { href: "/about", label: "About Us" },
+    ];
     if (user) {
-      items.push({
+      items.splice(1, 0, {
         href: homePathFor(user),
         label: user.role === "ADMIN" ? "Admin" : "Dashboard",
       });
     } else {
-      items.push({ href: "/dashboard", label: "Dashboard" });
+      items.splice(1, 0, { href: "/dashboard", label: "Dashboard" });
     }
     return items;
   }, [user]);
@@ -34,21 +38,21 @@ export function Navigation() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-800 bg-black">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-        <Link href="/" className="flex items-center rounded-md bg-white px-2 py-1">
-          <BrandLogo imgClassName="h-9 max-w-[200px]" />
+        <Link href="/" className="flex items-center">
+          <BrandLogo imgClassName="h-9 w-9" textClassName="text-xl" />
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
           {links.map((link) => (
             <Link
-              key={link.href}
+              key={`${link.href}-${link.label}`}
               href={link.href}
               className={cn(
-                "font-outfit text-sm text-zinc-400 transition hover:text-white",
+                "font-outfit text-sm text-slate-500 transition hover:text-brand-premium",
                 location === link.href &&
-                  "border-b-2 border-[#FF5A48] pb-0.5 text-white",
+                  "border-b-2 border-brand pb-0.5 text-brand-premium",
               )}
             >
               {link.label}
@@ -59,7 +63,7 @@ export function Navigation() {
         <div className="hidden items-center gap-3 md:flex">
           {user ? (
             <>
-              <span className="text-sm text-zinc-400">{user.fullName}</span>
+              <span className="text-sm text-slate-500">{user.fullName}</span>
               <Button
                 variant="outline"
                 size="sm"
@@ -84,7 +88,7 @@ export function Navigation() {
         </div>
 
         <button
-          className="md:hidden text-zinc-300"
+          className="md:hidden text-slate-600"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -93,14 +97,14 @@ export function Navigation() {
       </div>
 
       {open && (
-        <div className="border-t border-zinc-800 bg-black px-4 py-4 md:hidden">
+        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
           <div className="flex flex-col gap-3">
             {links.map((link) => (
               <Link
-                key={link.href}
+                key={`${link.href}-${link.label}-m`}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="text-zinc-300"
+                className="text-slate-600"
               >
                 {link.label}
               </Link>

@@ -32,6 +32,9 @@ const tabs: { id: Tab; label: string; icon: typeof Landmark }[] = [
   { id: "loans", label: "Loans", icon: Landmark },
 ];
 
+const selectClass =
+  "flex h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand";
+
 export default function DashboardPage() {
   const { user } = useAuth();
   const [tab, setTab] = useState<Tab>("overview");
@@ -169,14 +172,14 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="mx-auto min-h-screen max-w-6xl bg-black px-4 py-8">
+    <div className="mx-auto min-h-screen max-w-6xl px-4 py-8">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm text-[#FF5A48]">Customer dashboard</p>
-          <h1 className="font-outfit text-3xl font-semibold text-white">
+          <p className="text-sm font-medium text-brand">Customer dashboard</p>
+          <h1 className="font-outfit text-3xl font-semibold text-brand-navy">
             Hello, {user?.fullName}
           </h1>
-          <p className="mt-1 text-zinc-400">{user?.email}</p>
+          <p className="mt-1 text-slate-500">{user?.email}</p>
         </div>
         <Button variant="outline" onClick={() => void loadAll()} disabled={busy}>
           {busy ? (
@@ -188,14 +191,15 @@ export default function DashboardPage() {
         </Button>
       </div>
 
-      <div className="mb-6 flex flex-wrap gap-2 border-b border-zinc-800 pb-3">
+      <div className="mb-6 flex flex-wrap gap-2 border-b border-slate-200 pb-3">
         {tabs.map((t) => (
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
             className={cn(
-              "inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm text-zinc-400 transition hover:text-white",
-              tab === t.id && "bg-black text-white border-b-2 border-[#FF5A48]",
+              "inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-500 transition hover:text-brand-premium",
+              tab === t.id &&
+                "border-b-2 border-brand bg-brand-soft/60 text-brand-premium",
             )}
           >
             <t.icon className="h-4 w-4" />
@@ -209,8 +213,8 @@ export default function DashboardPage() {
           className={cn(
             "mb-6 rounded-md border px-4 py-3 text-sm",
             error
-              ? "border-red-900/60 bg-red-950/40 text-red-300"
-              : "border-emerald-900/60 bg-emerald-950/40 text-emerald-300",
+              ? "border-red-200 bg-red-50 text-red-700"
+              : "border-emerald-200 bg-emerald-50 text-emerald-700",
           )}
         >
           {error || message}
@@ -221,57 +225,59 @@ export default function DashboardPage() {
         <div className="grid gap-6 md:grid-cols-3">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base text-zinc-400">
+              <CardTitle className="text-base text-slate-500">
                 Total balance
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="font-outfit text-3xl font-semibold text-white">
+              <p className="font-outfit text-3xl font-semibold text-brand-navy">
                 {formatCurrency(totalBalance)}
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle className="text-base text-zinc-400">Accounts</CardTitle>
+              <CardTitle className="text-base text-slate-500">Accounts</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="font-outfit text-3xl font-semibold text-white">
+              <p className="font-outfit text-3xl font-semibold text-brand-navy">
                 {accounts.length}
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle className="text-base text-zinc-400">
+              <CardTitle className="text-base text-slate-500">
                 Unread alerts
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="font-outfit text-3xl font-semibold text-white">
+              <p className="font-outfit text-3xl font-semibold text-brand-navy">
                 {notifications.filter((n) => !n.read).length}
               </p>
             </CardContent>
           </Card>
           <Card className="md:col-span-3">
             <CardHeader>
-              <CardTitle className="text-lg text-white">Recent transfers</CardTitle>
+              <CardTitle className="text-lg">Recent transfers</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {transfers.slice(0, 5).map((t) => (
                 <div
                   key={t.transferId}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-zinc-800 bg-black px-3 py-2 text-sm"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm"
                 >
-                  <span className="text-zinc-300">
+                  <span className="text-slate-600">
                     {t.fromAccountNumber} → {t.toAccountNumber}
                   </span>
-                  <span className="text-white">{formatCurrency(t.amount)}</span>
-                  <span className="text-[#FF5A48]">{t.status}</span>
+                  <span className="font-medium text-brand-navy">
+                    {formatCurrency(t.amount)}
+                  </span>
+                  <span className="font-medium text-brand">{t.status}</span>
                 </div>
               ))}
               {transfers.length === 0 && (
-                <p className="text-sm text-zinc-500">No transfers yet.</p>
+                <p className="text-sm text-slate-400">No transfers yet.</p>
               )}
             </CardContent>
           </Card>
@@ -282,14 +288,14 @@ export default function DashboardPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg text-white">Open account</CardTitle>
+              <CardTitle className="text-lg">Open account</CardTitle>
             </CardHeader>
             <CardContent>
               <form className="space-y-4" onSubmit={openAccount}>
                 <div className="space-y-2">
                   <Label>Type</Label>
                   <select
-                    className="flex h-10 w-full rounded-md border border-zinc-700 bg-black px-3 text-sm text-white"
+                    className={selectClass}
                     value={accountType}
                     onChange={(e) =>
                       setAccountType(e.target.value as "SAVINGS" | "CURRENT")
@@ -308,14 +314,14 @@ export default function DashboardPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg text-white">Deposit</CardTitle>
+              <CardTitle className="text-lg">Deposit</CardTitle>
             </CardHeader>
             <CardContent>
               <form className="space-y-4" onSubmit={deposit}>
                 <div className="space-y-2">
                   <Label>Account</Label>
                   <select
-                    className="flex h-10 w-full rounded-md border border-zinc-700 bg-black px-3 text-sm text-white"
+                    className={selectClass}
                     value={depositAccount}
                     onChange={(e) => setDepositAccount(e.target.value)}
                   >
@@ -346,7 +352,7 @@ export default function DashboardPage() {
 
           <Card className="lg:col-span-2">
             <CardHeader>
-              <CardTitle className="text-lg text-white">Your accounts</CardTitle>
+              <CardTitle className="text-lg">Your accounts</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 sm:grid-cols-2">
               {accounts.map((a) => (
@@ -354,19 +360,19 @@ export default function DashboardPage() {
                   key={a.accountNumber}
                   className="feature-card-dark rounded-lg p-4"
                 >
-                  <p className="font-outfit text-lg text-white">
+                  <p className="font-outfit text-lg text-brand-navy">
                     {a.accountNumber}
                   </p>
-                  <p className="text-sm text-zinc-400">
+                  <p className="text-sm text-slate-500">
                     {a.accountType} · {a.status}
                   </p>
-                  <p className="mt-3 text-2xl font-semibold text-[#FF5A48]">
+                  <p className="mt-3 text-2xl font-semibold text-brand">
                     {formatCurrency(Number(a.balance))}
                   </p>
                 </div>
               ))}
               {accounts.length === 0 && (
-                <p className="text-sm text-zinc-500">No accounts yet.</p>
+                <p className="text-sm text-slate-400">No accounts yet.</p>
               )}
             </CardContent>
           </Card>
@@ -377,14 +383,14 @@ export default function DashboardPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg text-white">Send money</CardTitle>
+              <CardTitle className="text-lg">Send money</CardTitle>
             </CardHeader>
             <CardContent>
               <form className="space-y-4" onSubmit={transfer}>
                 <div className="space-y-2">
                   <Label>From</Label>
                   <select
-                    className="flex h-10 w-full rounded-md border border-zinc-700 bg-black px-3 text-sm text-white"
+                    className={selectClass}
                     value={fromAccount}
                     onChange={(e) => setFromAccount(e.target.value)}
                   >
@@ -422,21 +428,23 @@ export default function DashboardPage() {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg text-white">History</CardTitle>
+              <CardTitle className="text-lg">History</CardTitle>
             </CardHeader>
             <CardContent className="max-h-96 space-y-2 overflow-y-auto">
               {transfers.map((t) => (
                 <div
                   key={t.transferId}
-                  className="rounded-md border border-zinc-800 px-3 py-2 text-sm"
+                  className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm"
                 >
-                  <div className="flex justify-between gap-2 text-zinc-300">
+                  <div className="flex justify-between gap-2 text-slate-600">
                     <span>
                       {t.fromAccountNumber} → {t.toAccountNumber}
                     </span>
-                    <span>{formatCurrency(t.amount)}</span>
+                    <span className="font-medium text-brand-navy">
+                      {formatCurrency(t.amount)}
+                    </span>
                   </div>
-                  <p className="mt-1 text-[#FF5A48]">{t.status}</p>
+                  <p className="mt-1 font-medium text-brand">{t.status}</p>
                 </div>
               ))}
             </CardContent>
@@ -447,21 +455,21 @@ export default function DashboardPage() {
       {tab === "notifications" && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg text-white">Notifications</CardTitle>
+            <CardTitle className="text-lg">Notifications</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {notifications.map((n) => (
               <div
                 key={n.id}
                 className={cn(
-                  "rounded-md border border-zinc-800 px-4 py-3",
-                  !n.read && "border-[#FF5A48]/40 bg-[#FF5A48]/5",
+                  "rounded-md border border-slate-200 bg-slate-50 px-4 py-3",
+                  !n.read && "border-brand/30 bg-brand-soft",
                 )}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-medium text-white">{n.title}</p>
-                    <p className="mt-1 text-sm text-zinc-400">{n.message}</p>
+                    <p className="font-medium text-brand-navy">{n.title}</p>
+                    <p className="mt-1 text-sm text-slate-500">{n.message}</p>
                   </div>
                   {!n.read && (
                     <Button
@@ -478,7 +486,7 @@ export default function DashboardPage() {
               </div>
             ))}
             {notifications.length === 0 && (
-              <p className="text-sm text-zinc-500">No notifications.</p>
+              <p className="text-sm text-slate-400">No notifications.</p>
             )}
           </CardContent>
         </Card>
@@ -488,7 +496,7 @@ export default function DashboardPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg text-white">Apply for loan</CardTitle>
+              <CardTitle className="text-lg">Apply for loan</CardTitle>
             </CardHeader>
             <CardContent>
               <form className="space-y-4" onSubmit={applyLoan}>
@@ -529,23 +537,23 @@ export default function DashboardPage() {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg text-white">Your loans</CardTitle>
+              <CardTitle className="text-lg">Your loans</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {loans.map((loan) => (
                 <div
                   key={loan.loanId}
-                  className="rounded-md border border-zinc-800 px-3 py-2 text-sm"
+                  className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm"
                 >
-                  <p className="text-white">
+                  <p className="text-brand-navy">
                     {formatCurrency(loan.amount)} · {loan.tenureMonths} mo
                   </p>
-                  <p className="text-zinc-400">{loan.purpose}</p>
-                  <p className="text-[#FF5A48]">{loan.status}</p>
+                  <p className="text-slate-500">{loan.purpose}</p>
+                  <p className="font-medium text-brand">{loan.status}</p>
                 </div>
               ))}
               {loans.length === 0 && (
-                <p className="text-sm text-zinc-500">No loans yet.</p>
+                <p className="text-sm text-slate-400">No loans yet.</p>
               )}
             </CardContent>
           </Card>

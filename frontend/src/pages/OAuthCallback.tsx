@@ -35,14 +35,14 @@ export default function OAuthCallbackPage() {
   }, [refreshProfile, setLocation]);
 
   return (
-    <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-zinc-400">
+    <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-slate-500">
       {error ? (
-        <p className="text-red-400" role="alert">
+        <p className="text-red-600" role="alert">
           {error}
         </p>
       ) : (
         <>
-          <Loader2 className="h-6 w-6 animate-spin text-[#FF5A48]" />
+          <Loader2 className="h-6 w-6 animate-spin text-brand" />
           <p>Completing Google sign-in…</p>
         </>
       )}

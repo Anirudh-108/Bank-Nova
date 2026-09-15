@@ -43,11 +43,12 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="relative min-h-screen bg-black">
-      <div className="pointer-events-none absolute inset-0 financial-grid-bg opacity-20" />
+    <div className="relative min-h-screen bg-background">
+      <div className="pointer-events-none absolute inset-0 hero-gradient" />
+      <div className="pointer-events-none absolute inset-0 financial-grid-bg opacity-30" />
       <div className="relative z-10 mx-auto flex min-h-screen max-w-lg flex-col justify-center px-4 py-12">
-        <Link href="/" className="mb-6 inline-flex self-center rounded-lg bg-white px-3 py-2">
-          <BrandLogo imgClassName="h-12 max-w-[240px]" />
+        <Link href="/" className="mb-6 inline-flex self-center">
+          <BrandLogo imgClassName="h-10 w-10" textClassName="text-2xl" />
         </Link>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -55,8 +56,8 @@ export default function RegisterPage() {
         >
           <Card>
             <CardHeader>
-              <CardTitle className="text-white">Create your account</CardTitle>
-              <p className="text-sm text-[#FF5A48]">Join BankNova in minutes</p>
+              <CardTitle>Create your account</CardTitle>
+              <p className="text-sm text-brand">Join BankNova in minutes</p>
             </CardHeader>
             <CardContent>
               <form className="space-y-4" onSubmit={onSubmit}>
@@ -103,21 +104,21 @@ export default function RegisterPage() {
                     required
                   />
                 </div>
-                {error && <p className="text-sm text-red-400">{error}</p>}
-                {success && <p className="text-sm text-emerald-400">{success}</p>}
+                {error && <p className="text-sm text-red-600">{error}</p>}
+                {success && <p className="text-sm text-emerald-600">{success}</p>}
                 <Button type="submit" className="w-full" disabled={loading}>
                   {loading ? "Creating…" : "Register"}
                 </Button>
               </form>
-              <p className="mt-4 text-center text-sm text-zinc-400">
+              <p className="mt-4 text-center text-sm text-slate-500">
                 Already have an account?{" "}
-                <Link href="/login" className="text-[#FF5A48] hover:underline">
+                <Link href="/login" className="text-brand hover:underline">
                   Sign in
                 </Link>
               </p>
               <Link
                 href="/"
-                className="mt-4 inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white"
+                className="mt-4 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-brand-premium"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to home

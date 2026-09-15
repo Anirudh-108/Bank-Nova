@@ -5,27 +5,30 @@
 @tailwind utilities;
 
 :root {
-  --background: #000000;
-  --foreground: hsl(213, 31%, 91%);
-  --card: #000000;
-  --card-foreground: hsl(213, 31%, 91%);
-  --popover: #000000;
-  --popover-foreground: hsl(215, 20.2%, 65.1%);
-  --primary: hsl(217, 91%, 60%);
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: #000000;
-  --secondary-foreground: hsl(210, 40%, 98%);
-  --muted: #000000;
-  --muted-foreground: hsl(215.4, 16.3%, 56.9%);
-  --accent: #000000;
-  --accent-foreground: hsl(210, 40%, 98%);
-  --destructive: hsl(0, 62.8%, 50%);
-  --destructive-foreground: hsl(210, 40%, 98%);
-  --border: hsl(216, 34%, 17%);
-  --input: hsl(216, 34%, 17%);
-  --ring: hsl(217, 91%, 60%);
+  --background: #f4f7fb;
+  --foreground: #0a2540;
+  --card: #ffffff;
+  --card-foreground: #0a2540;
+  --popover: #ffffff;
+  --popover-foreground: #334155;
+  --primary: #0b5cad;
+  --primary-foreground: #ffffff;
+  --secondary: #e8f1fb;
+  --secondary-foreground: #0a2540;
+  --muted: #eef2f7;
+  --muted-foreground: #5b6b7c;
+  --accent: #e8f1fb;
+  --accent-foreground: #003b70;
+  --destructive: hsl(0, 72%, 51%);
+  --destructive-foreground: #ffffff;
+  --border: #d6e2ef;
+  --input: #d6e2ef;
+  --ring: #0b5cad;
   --radius: 0.5rem;
   --font-sans: "Outfit", system-ui, sans-serif;
+  --brand: #0b5cad;
+  --brand-premium: #003b70;
+  --brand-soft: #e8f1fb;
 }
 
 @layer base {
@@ -36,9 +39,9 @@
   html,
   body,
   #root {
-    @apply min-h-full bg-black text-foreground;
+    @apply min-h-full bg-background text-foreground;
     font-family: var(--font-sans);
-    background-color: #000000;
+    background-color: var(--background);
   }
 
   body {
@@ -48,33 +51,44 @@
 
 @layer components {
   .hero-gradient {
-    background: #000000;
+    background:
+      radial-gradient(
+        ellipse 80% 60% at 20% 10%,
+        rgba(11, 92, 173, 0.12),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 70% 50% at 85% 20%,
+        rgba(0, 59, 112, 0.08),
+        transparent 50%
+      ),
+      linear-gradient(180deg, #f8fafc 0%, #f4f7fb 55%, #eef3f9 100%);
   }
 
   .financial-grid-bg {
-    background-color: #000000;
+    background-color: transparent;
     background-image:
       linear-gradient(
         0deg,
         transparent 24%,
-        hsl(216, 34%, 17%, 0.25) 25%,
-        hsl(216, 34%, 17%, 0.25) 26%,
+        rgba(11, 92, 173, 0.06) 25%,
+        rgba(11, 92, 173, 0.06) 26%,
         transparent 27%,
         transparent 74%,
-        hsl(216, 34%, 17%, 0.25) 75%,
-        hsl(216, 34%, 17%, 0.25) 76%,
+        rgba(11, 92, 173, 0.06) 75%,
+        rgba(11, 92, 173, 0.06) 76%,
         transparent 77%,
         transparent
       ),
       linear-gradient(
         90deg,
         transparent 24%,
-        hsl(216, 34%, 17%, 0.25) 25%,
-        hsl(216, 34%, 17%, 0.25) 26%,
+        rgba(11, 92, 173, 0.06) 25%,
+        rgba(11, 92, 173, 0.06) 26%,
         transparent 27%,
         transparent 74%,
-        hsl(216, 34%, 17%, 0.25) 75%,
-        hsl(216, 34%, 17%, 0.25) 76%,
+        rgba(11, 92, 173, 0.06) 75%,
+        rgba(11, 92, 173, 0.06) 76%,
         transparent 77%,
         transparent
       );
@@ -82,11 +96,12 @@
   }
 
   .feature-card-dark {
-    background: #000000;
+    background: #ffffff;
     border: 1px solid var(--border);
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+    box-shadow: 0 1px 2px rgba(10, 37, 64, 0.04);
   }
 
   .feature-card-dark::before {
@@ -99,7 +114,7 @@
     background: linear-gradient(
       90deg,
       transparent,
-      hsl(18, 92%, 60%, 0.1),
+      rgba(11, 92, 173, 0.08),
       transparent
     );
     transition: left 0.5s;
@@ -111,8 +126,8 @@
 
   .feature-card-dark:hover {
     transform: translateY(-4px);
-    border-color: hsl(15, 92%, 60%, 0.5);
-    box-shadow: 0 20px 40px -10px hsl(24, 92%, 60%, 0.2);
+    border-color: rgba(11, 92, 173, 0.35);
+    box-shadow: 0 20px 40px -10px rgba(0, 59, 112, 0.12);
   }
 
   .fade-in {
@@ -143,6 +158,30 @@
   .animate-float {
     animation: float 3s ease-in-out infinite;
   }
+
+  /* Scrolling trust logos (FinGenie-style marquee) */
+  .animate-scroll {
+    animation: scroll 30s linear infinite;
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@keyframes border-beam-travel {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.border-beam-pause-hover:hover svg rect {
+  animation-play-state: paused;
 }
 
 ::-webkit-scrollbar {
@@ -151,22 +190,22 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(11, 92, 173, 0.06);
   border-radius: 8px;
 }
 
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(
     135deg,
-    rgba(161, 161, 170, 0.6),
-    rgba(161, 161, 170, 0.8)
+    rgba(11, 92, 173, 0.35),
+    rgba(0, 59, 112, 0.55)
   );
   border-radius: 8px;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(161, 161, 170, 0.7) rgba(0, 0, 0, 0.1);
+  scrollbar-color: rgba(11, 92, 173, 0.45) rgba(11, 92, 173, 0.06);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -177,9 +216,17 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .animate-scroll {
+    animation: none !important;
+  }
+
+  .border-beam-pause-hover svg rect {
+    animation: none !important;
+  }
 }
 
-/* Google Identity Services button — keep iframe visible on dark cards */
+/* Google Identity Services button — keep iframe visible on light cards */
 div[id^="gsi_"] iframe,
 iframe[src*="accounts.google.com"] {
   min-height: 44px !important;

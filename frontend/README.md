@@ -1,6 +1,6 @@
 # BankNova Frontend
 
-React + Vite SPA matching the FinGenie visual language (black canvas, Outfit, coral `#FF5A48`).
+React + Vite SPA with a light enterprise banking theme (Outfit, standard blue `#0B5CAD`, premium navy `#003B70`).
 
 ## Run
 
@@ -27,7 +27,11 @@ Vite proxies `/api`, `/oauth2`, and `/login/oauth2` → `http://localhost:8080`.
 | `/login` | Email/password + Sign in with Google |
 | `/register` | Local registration |
 | `/dashboard` | Accounts, deposit, transfer, notifications, loans |
+| `/assistant` | AI Concierge (Spring AI RAG — fees, loans, policies) |
+| `/admin` | Admin loans + audit |
+
+Requires `ai-assistant-service` on `:8086` (via gateway) and `OPENAI_API_KEY` in `ai-assistant-service/.env`. See `documentation/STAGE10_AI_RAG.md`.
 
 ## Theme reference
 
-Ported from FinGenie: Outfit font, dark default, zinc surfaces, brand coral `#FF5A48`, accents `#486CFF` / `#92FE9E` / `#FE92E5`.
+Light banking UI: Outfit font, cool off-white canvas (`#F4F7FB`), white cards, brand blue `#0B5CAD`, premium navy `#003B70`, soft blue tint `#E8F1FB`. Hover shimmer, fade-in, and float effects are preserved.

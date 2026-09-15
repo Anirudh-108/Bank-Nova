@@ -14,7 +14,9 @@ Starts platform **infrastructure** only (apps still run with Maven locally):
 docker compose up -d
 ```
 
-Init script creates: `banknova_auth`, `banknova_account`, `banknova_transaction`, `banknova_notification`, `banknova_loan`.
+Init script creates: `banknova_auth`, `banknova_account`, `banknova_transaction`, `banknova_notification`, `banknova_loan`, `banknova_ai`.
+
+Postgres image is **`pgvector/pgvector:pg16`** (required for Stage 10 RAG).
 
 If you already run PostgreSQL on the host, skip the compose Postgres service or change the host port mapping to avoid conflicts.
 

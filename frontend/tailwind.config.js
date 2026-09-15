@@ -15,10 +15,12 @@ export default {
         background: "var(--background)",
         foreground: "var(--foreground)",
         brand: {
-          DEFAULT: "#FF5A48",
-          blue: "#486CFF",
-          green: "#92FE9E",
-          pink: "#FE92E5",
+          DEFAULT: "#0B5CAD",
+          premium: "#003B70",
+          soft: "#E8F1FB",
+          blue: "#1A6FDB",
+          green: "#0D9488",
+          navy: "#0A2540",
         },
         primary: {
           DEFAULT: "var(--primary)",

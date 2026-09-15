@@ -28,7 +28,7 @@ export function ProtectedRoute({
 
   if (loading) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center text-zinc-400">
+      <div className="flex min-h-[50vh] items-center justify-center text-slate-500">
         Loading session…
       </div>
     );

@@ -40,6 +40,9 @@ public class OpenApiAggregationService {
     @Value("${banknova.services.loan-url}")
     private String loanUrl;
 
+    @Value("${banknova.services.ai-url}")
+    private String aiUrl;
+
     @Value("${server.port:8080}")
     private int gatewayPort;
 
@@ -49,7 +52,8 @@ public class OpenApiAggregationService {
                 accountUrl + "/v3/api-docs",
                 transactionUrl + "/v3/api-docs",
                 notificationUrl + "/v3/api-docs",
-                loanUrl + "/v3/api-docs"
+                loanUrl + "/v3/api-docs",
+                aiUrl + "/v3/api-docs"
         );
 
         return Flux.fromIterable(specUrls)

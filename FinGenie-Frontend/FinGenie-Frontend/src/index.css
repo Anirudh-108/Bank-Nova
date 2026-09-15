@@ -1,0 +1,530 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark theme (like Schematic) - Now Default */
+  --background: black;
+  --foreground: hsl(213, 31%, 91%);
+  --card: hsl(220, 13%, 8%);
+  --card-foreground: hsl(213, 31%, 91%);
+  --popover: hsl(224, 71%, 4%);
+  --popover-foreground: hsl(215, 20.2%, 65.1%);
+  --primary: hsl(217, 91%, 60%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(222.2, 84%, 4.9%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --muted: hsl(223, 47%, 11%);
+  --muted-foreground: hsl(215.4, 16.3%, 56.9%);
+  --accent: hsl(216, 34%, 17%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 62.8%, 50%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(216, 34%, 17%);
+  --input: hsl(216, 34%, 17%);
+  --ring: hsl(217, 91%, 60%);
+  --chart-1: hsl(220, 70%, 50%);
+  --chart-2: hsl(160, 60%, 45%);
+  --chart-3: hsl(30, 80%, 55%);
+  --chart-4: hsl(280, 65%, 60%);
+  --chart-5: hsl(340, 75%, 55%);
+  --radius: 0.5rem;
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+}
+
+.light {
+  /* Light theme - Alternative */
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(0, 0%, 9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(0, 0%, 9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(0, 0%, 9%);
+  --primary: hsl(217, 91%, 60%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(210, 40%, 96%);
+  --secondary-foreground: hsl(222.2, 84%, 4.9%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215.4, 16.3%, 46.9%);
+  --accent: hsl(210, 40%, 96%);
+  --accent-foreground: hsl(222.2, 84%, 4.9%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(214.3, 31.8%, 91.4%);
+  --input: hsl(214.3, 31.8%, 91.4%);
+  --ring: hsl(217, 91%, 60%);
+  --chart-1: hsl(217, 91%, 60%);
+  --chart-2: hsl(142, 71%, 45%);
+  --chart-3: hsl(38, 92%, 50%);
+  --chart-4: hsl(268, 83%, 58%);
+  --chart-5: hsl(340, 75%, 55%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .gradient-border {
+    @apply bg-card border border-border;
+    background: linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(135deg, hsl(220, 70%, 50%), hsl(160, 60%, 45%)) border-box;
+    border: 1px solid transparent;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(135deg, hsl(220, 70%, 50%, 0.1), hsl(160, 60%, 45%, 0.1));
+  }
+
+  .chat-bubble-user {
+    background: linear-gradient(135deg, hsl(220, 70%, 50%), hsl(220, 70%, 55%));
+  }
+
+  .chat-bubble-ai {
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  .upload-zone {
+    transition: all 0.3s ease;
+    border: 2px dashed var(--border);
+  }
+
+  .upload-zone:hover {
+    border-color: hsl(220, 70%, 50%);
+    background: hsl(220, 70%, 50%, 0.05);
+  }
+
+  .upload-zone.dragover {
+    border-color: hsl(160, 60%, 45%);
+    background: hsl(160, 60%, 45%, 0.1);
+  }
+
+  /* Scrolling animation for customer logos */
+  .animate-scroll {
+    animation: scroll 30s linear infinite;
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Smooth transitions for interactive elements */
+  .feature-card {
+    transition: all 0.3s ease;
+    transform: translateY(0);
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Button hover effects */
+  .btn-primary {
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+  }
+
+  /* Fade-in animation */
+  .fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Enhanced backdrop blur */
+  .backdrop-blur-nav {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Customer Logos Styling */
+  .customer-logo {
+    @apply transition-all duration-300 ease-in-out;
+    @apply cursor-pointer;
+    @apply flex items-center justify-center;
+    @apply min-h-[2rem] max-h-[2rem];
+    @apply hover:scale-105;
+    filter: grayscale(100%) opacity(0.7);
+  }
+
+  .customer-logo:hover {
+    filter: grayscale(0%) opacity(1);
+  }
+
+  @media (max-width: 640px) {
+    .customer-logo {
+      @apply min-h-[1.75rem] max-h-[1.75rem];
+    }
+  }
+
+  /* Page Load Animations */
+  @keyframes slideInFromBottom {
+    0% {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInFromLeft {
+    0% {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInFromRight {
+    0% {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Animation Classes */
+  .animate-slide-up {
+    animation: slideInFromBottom 0.8s ease-out forwards;
+  }
+
+  .animate-slide-left {
+    animation: slideInFromLeft 0.8s ease-out forwards;
+  }
+
+  .animate-slide-right {
+    animation: slideInFromRight 0.8s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.6s ease-out forwards;
+  }
+
+  /* Staggered animations */
+  .animate-delay-100 {
+    animation-delay: 0.1s;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 0.2s;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 0.3s;
+  }
+
+  .animate-delay-400 {
+    animation-delay: 0.4s;
+  }
+
+  .animate-delay-500 {
+    animation-delay: 0.5s;
+  }
+
+  /* Background Effects for Financial Context */
+  .financial-grid-bg {
+    background-image:
+      radial-gradient(circle at 25% 25%, hsl(217, 91%, 60%, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, hsl(160, 60%, 45%, 0.05) 0%, transparent 50%),
+      linear-gradient(0deg, transparent 24%, hsl(216, 34%, 17%, 0.3) 25%, hsl(216, 34%, 17%, 0.3) 26%, transparent 27%, transparent 74%, hsl(216, 34%, 17%, 0.3) 75%, hsl(216, 34%, 17%, 0.3) 76%, transparent 77%, transparent),
+      linear-gradient(90deg, transparent 24%, hsl(216, 34%, 17%, 0.3) 25%, hsl(216, 34%, 17%, 0.3) 26%, transparent 27%, transparent 74%, hsl(216, 34%, 17%, 0.3) 75%, hsl(216, 34%, 17%, 0.3) 76%, transparent 77%, transparent);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px, 0 0, 0 0;
+  }
+
+  .financial-gradient-bg {
+    background: linear-gradient(135deg,
+        hsl(224, 71%, 4%) 0%,
+        hsl(220, 13%, 8%) 25%,
+        hsl(216, 34%, 17%, 0.8) 50%,
+        hsl(220, 13%, 8%) 75%,
+        hsl(224, 71%, 4%) 100%);
+  }
+
+  /* Floating Animation for Financial Elements */
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Pulse effect for CTAs */
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px hsl(217, 91%, 60%, 0.3);
+    }
+
+    50% {
+      box-shadow: 0 0 30px hsl(217, 91%, 60%, 0.5);
+    }
+  }
+
+  /* Smooth animation for Smart Decisions text */
+  @keyframes smooth-glow-slide {
+    0% {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+    }
+
+    50% {
+      opacity: 0.8;
+      transform: translateY(0) scale(1);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      text-shadow: 0 0 20px rgba(255, 90, 72, 0.3);
+    }
+  }
+
+  .animate-smart-decisions {
+    animation: smooth-glow-slide 1.2s ease-out forwards;
+    animation-delay: 0.5s;
+    opacity: 0;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Chart Animation */
+  @keyframes drawChart {
+    0% {
+      stroke-dashoffset: 100%;
+    }
+
+    100% {
+      stroke-dashoffset: 0%;
+    }
+  }
+
+  .animate-draw-chart {
+    stroke-dasharray: 100%;
+    animation: drawChart 2s ease-out forwards;
+  }
+
+  /* Enhanced Hover Effects */
+  .feature-card-dark {
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card-dark::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(18, 92%, 60%, 0.1), transparent);
+    transition: left 0.5s;
+  }
+
+  .feature-card-dark:hover::before {
+    left: 100%;
+  }
+
+  .feature-card-dark:hover {
+    transform: translateY(-4px);
+    border-color: hsl(15, 92%, 60%, 0.5);
+    box-shadow: 0 20px 40px -10px hsl(24, 92%, 60%, 0.2);
+  }
+}
+
+/* Border Beam Animation - SVG Stroke Perimeter Following */
+@keyframes border-beam-travel {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Pause on hover functionality for the new SVG-based implementation */
+.border-beam-pause-hover:hover svg rect {
+  animation-play-state: paused;
+}
+
+
+/* Keyboard focus styles for accessibility */
+.focus-visible:focus {
+  @apply outline-none ring-2 ring-[#FF5A48] ring-offset-2 ring-offset-zinc-900;
+}
+
+.timestamp-accessible:focus {
+  @apply outline-none ring-2 ring-[#FF5A48] ring-offset-1 ring-offset-zinc-800;
+}
+
+/* Custom Scrollbar Styling - Futuristic Theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgba(161, 161, 170, 0.6), rgba(161, 161, 170, 0.8));
+  border-radius: 8px;
+  border: 1px solid rgba(161, 161, 170, 0.2);
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, rgba(161, 161, 170, 0.8), rgb(161, 161, 170));
+  border-color: rgba(161, 161, 170, 0.4);
+  box-shadow: 0 0 8px rgba(161, 161, 170, 0.3);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(135deg, rgb(161, 161, 170), rgba(161, 161, 170, 0.9));
+  border-color: rgba(161, 161, 170, 0.6);
+  box-shadow: 0 0 12px rgba(161, 161, 170, 0.5);
+}
+
+::-webkit-scrollbar-corner {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Firefox Scrollbar Styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(161, 161, 170, 0.7) rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced Chat Container Scrollbar */
+[data-testid="chat-container"]::-webkit-scrollbar {
+  width: 10px;
+}
+
+[data-testid="chat-container"]::-webkit-scrollbar-track {
+  background: rgba(39, 39, 42, 0.3);
+  border-radius: 10px;
+  margin: 8px 0;
+}
+
+[data-testid="chat-container"]::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgba(161, 161, 170, 0.4), rgba(161, 161, 170, 0.7));
+  border-radius: 10px;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-testid="chat-container"]::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, rgba(161, 161, 170, 0.7), rgb(161, 161, 170));
+  border-color: rgba(161, 161, 170, 0.3);
+  box-shadow: 
+    0 0 12px rgba(161, 161, 170, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: scaleY(1.1);
+}
+
+[data-testid="chat-container"]::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(135deg, rgb(161, 161, 170), rgba(161, 161, 170, 0.8));
+  box-shadow: 
+    0 0 16px rgba(161, 161, 170, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .border-beam-pause-hover svg rect {
+    animation: none !important;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    transition: none !important;
+  }
+  
+  [data-testid="chat-container"]::-webkit-scrollbar-thumb {
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -69,3 +69,16 @@ export type Loan = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type AiCitation = {
+  sourceId: string;
+  title: string;
+  excerpt: string;
+};
+
+export type AiChatResponse = {
+  answer: string;
+  conversationId: string;
+  grounded: boolean;
+  citations: AiCitation[];
+};

@@ -88,8 +88,9 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative min-h-screen bg-black">
-      <div className="pointer-events-none absolute inset-0 financial-grid-bg opacity-20" />
+    <div className="relative min-h-screen bg-background">
+      <div className="pointer-events-none absolute inset-0 hero-gradient" />
+      <div className="pointer-events-none absolute inset-0 financial-grid-bg opacity-30" />
 
       <motion.header
         className="relative z-10 flex items-center gap-3 p-6 md:p-8"
@@ -97,12 +98,10 @@ export default function LoginPage() {
         animate={{ opacity: 1, y: 0 }}
       >
         <Link href="/" className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <span className="inline-flex rounded-lg bg-white px-3 py-2">
-            <BrandLogo imgClassName="h-14 max-w-[280px]" />
-          </span>
-          <div className="flex flex-wrap items-center text-sm text-zinc-300">
+          <BrandLogo imgClassName="h-11 w-11" textClassName="text-2xl" />
+          <div className="flex flex-wrap items-center text-sm text-slate-500">
             <span className="mr-1">Your smart banking</span>
-            <span className="text-[#FF5A48]">
+            <span className="text-brand">
               <Typewriter
                 options={{
                   strings: ["companion", "vault", "gateway"],
@@ -122,21 +121,21 @@ export default function LoginPage() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="font-outfit text-4xl font-semibold text-white">
+          <h2 className="font-outfit text-4xl font-semibold text-brand-navy">
             Welcome back
           </h2>
-          <p className="mt-4 max-w-md text-zinc-400">
+          <p className="mt-4 max-w-md text-slate-500">
             Sign in with email or Google to access accounts, transfers, loans,
             and notifications.
           </p>
-          <ul className="mt-8 space-y-3 text-sm text-zinc-300">
+          <ul className="mt-8 space-y-3 text-sm text-slate-600">
             {[
               "JWT-secured API gateway",
               "Kafka transfer saga",
               "Real-time notifications",
             ].map((item) => (
               <li key={item} className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#FF5A48]" />
+                <Sparkles className="h-4 w-4 text-brand" />
                 {item}
               </li>
             ))}
@@ -151,8 +150,8 @@ export default function LoginPage() {
         >
           <Card className="overflow-visible">
             <CardHeader>
-              <CardTitle className="text-white">Welcome Back</CardTitle>
-              <p className="text-sm text-[#FF5A48]">Sign in to continue</p>
+              <CardTitle>Welcome Back</CardTitle>
+              <p className="text-sm text-brand">Sign in to continue</p>
             </CardHeader>
             <CardContent className="space-y-5 overflow-visible">
               <form className="space-y-4" onSubmit={onSubmit}>
@@ -179,7 +178,7 @@ export default function LoginPage() {
                   />
                 </div>
                 {error && (
-                  <p className="text-sm text-red-400" role="alert">
+                  <p className="text-sm text-red-600" role="alert">
                     {error}
                   </p>
                 )}
@@ -188,12 +187,13 @@ export default function LoginPage() {
                 </Button>
               </form>
 
-              <div className="relative py-2 text-center text-xs text-zinc-500">
-                <span className="relative z-10 bg-black px-2">or</span>
-                <div className="absolute inset-x-0 top-1/2 h-px bg-zinc-800" />
+              <div className="relative py-2 text-center text-xs text-slate-400">
+                <span className="relative z-10 bg-white px-2">or</span>
+                <div className="absolute inset-x-0 top-1/2 h-px bg-slate-200" />
               </div>
 
-              <div className="flex w-full flex-col items-center gap-2">
+              {/* Keep Google iframe clipped so it cannot steal clicks from links below */}
+              <div className="relative z-0 mx-auto flex h-[44px] w-full max-w-[320px] flex-col items-center overflow-hidden">
                 <GoogleLogin
                   onSuccess={(res) => void onGoogle(res.credential)}
                   onError={() =>
@@ -201,7 +201,7 @@ export default function LoginPage() {
                       "Google sign-in failed. Check VITE_GOOGLE_CLIENT_ID and that http://localhost:5173 is an Authorized JavaScript origin.",
                     )
                   }
-                  theme="filled_black"
+                  theme="outline"
                   size="large"
                   shape="pill"
                   text="signin_with"
@@ -209,28 +209,35 @@ export default function LoginPage() {
                   useOneTap={false}
                   locale="en"
                 />
-                {!import.meta.env.VITE_GOOGLE_CLIENT_ID && (
-                  <p className="text-center text-xs text-amber-400">
-                    Set VITE_GOOGLE_CLIENT_ID in frontend/.env and restart{" "}
-                    <code>npm run dev</code>.
-                  </p>
-                )}
               </div>
+              {!import.meta.env.VITE_GOOGLE_CLIENT_ID && (
+                <p className="text-center text-xs text-amber-600">
+                  Set VITE_GOOGLE_CLIENT_ID in frontend/.env and restart{" "}
+                  <code>npm run dev</code>.
+                </p>
+              )}
 
-              <p className="text-center text-sm text-zinc-400">
-                No account?{" "}
-                <Link href="/register" className="text-[#FF5A48] hover:underline">
-                  Register
-                </Link>
-              </p>
+              <div className="relative z-10 space-y-4">
+                <p className="text-center text-sm text-slate-500">
+                  No account?{" "}
+                  <button
+                    type="button"
+                    className="font-medium text-brand hover:underline"
+                    onClick={() => setLocation("/register")}
+                  >
+                    Register
+                  </button>
+                </p>
 
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                Back to home
-              </Link>
+                <button
+                  type="button"
+                  onClick={() => setLocation("/")}
+                  className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-brand-premium"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  Back to home
+                </button>
+              </div>
             </CardContent>
           </Card>
         </motion.div>
