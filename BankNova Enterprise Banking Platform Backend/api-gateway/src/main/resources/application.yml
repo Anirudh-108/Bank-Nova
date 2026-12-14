@@ -1,0 +1,181 @@
+spring:
+  application:
+    name: api-gateway
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+              - "http://localhost:3000"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+      default-filters:
+        - name: Retry
+          args:
+            retries: 1
+            methods: GET
+            statuses: BAD_GATEWAY,SERVICE_UNAVAILABLE,GATEWAY_TIMEOUT
+      routes:
+        - id: auth-service
+          uri: ${banknova.services.auth-url}
+          predicates:
+            - Path=/api/v1/auth/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: authServiceCB
+                fallbackUri: forward:/fallback/auth-service
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+                key-resolver: "#{@clientIpKeyResolver}"
+        - id: auth-oauth2-authorize
+          uri: ${banknova.services.auth-url}
+          predicates:
+            - Path=/oauth2/**
+        - id: auth-oauth2-callback
+          uri: ${banknova.services.auth-url}
+          predicates:
+            - Path=/login/oauth2/**
+        - id: account-service
+          uri: ${banknova.services.account-url}
+          predicates:
+            - Path=/api/v1/accounts/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: accountServiceCB
+                fallbackUri: forward:/fallback/account-service
+        - id: transaction-service
+          uri: ${banknova.services.transaction-url}
+          predicates:
+            - Path=/api/v1/transactions/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: transactionServiceCB
+                fallbackUri: forward:/fallback/transaction-service
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 5
+                redis-rate-limiter.burstCapacity: 10
+                key-resolver: "#{@clientIpKeyResolver}"
+        - id: notification-service
+          uri: ${banknova.services.notification-url}
+          predicates:
+            - Path=/api/v1/notifications/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: notificationServiceCB
+                fallbackUri: forward:/fallback/notification-service
+        - id: audit-service
+          uri: ${banknova.services.notification-url}
+          predicates:
+            - Path=/api/v1/audit/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: notificationServiceCB
+                fallbackUri: forward:/fallback/notification-service
+        - id: loan-service
+          uri: ${banknova.services.loan-url}
+          predicates:
+            - Path=/api/v1/loans/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: loanServiceCB
+                fallbackUri: forward:/fallback/loan-service
+        - id: ai-assistant-service
+          uri: ${banknova.services.ai-url}
+          predicates:
+            - Path=/api/v1/ai/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: aiAssistantServiceCB
+                fallbackUri: forward:/fallback/ai-assistant-service
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  tracing:
+    sampling:
+      probability: 1.0
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+  timelimiter:
+    configs:
+      default:
+        timeoutDuration: 5s
+
+banknova:
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+  services:
+    auth-url: http://localhost:8081
+    account-url: http://localhost:8082
+    transaction-url: http://localhost:8083
+    notification-url: http://localhost:8084
+    loan-url: http://localhost:8085
+    ai-url: http://localhost:8086
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs/gateway
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    url: /v3/api-docs/aggregated
+    disable-swagger-default-url: true
+    config-url: /v3/api-docs/gateway/swagger-config
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"
+  level:
+    org.springframework.cloud.gateway: INFO
+    com.banknova.gateway: DEBUG

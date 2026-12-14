@@ -1,0 +1,36 @@
+---
+description: BankNova REST API response envelope standard
+globs: **/*Controller.java,**/GlobalExceptionHandler.java,**/common-lib/**
+alwaysApply: false
+---
+
+# API Response Format
+
+All BankNova REST APIs use the shared envelope from `common-lib`:
+
+- Success: `ApiResponse<T>` with `success: true`, `message`, `data`, `timestamp`, `path`
+- Error: `ApiResponse<Void>` with `success: false`, `message`, `error: { code, status, fieldErrors? }`
+
+## Controllers
+
+```java
+// ✅ GOOD
+public ResponseEntity<ApiResponse<RegisterResponse>> register(..., HttpServletRequest request) {
+    return ApiResponseSupport.created(authService.register(request), "User registered successfully", request);
+}
+
+// ❌ BAD — raw DTO
+public ResponseEntity<AuthResponse> login(...) {
+    return ResponseEntity.ok(authService.login(request));
+}
+```
+
+## Errors
+
+Use `@RestControllerAdvice` and `ApiResponse.error(...)`. Reuse codes from `ApiErrorCodes`.
+
+## New services
+
+1. Depend on `common-lib`
+2. Copy `ApiResponseSupport` pattern from `auth-service`
+3. See `documentation/API_RESPONSE.md`

@@ -1,0 +1,82 @@
+spring:
+  application:
+    name: ai-assistant-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/banknova_ai
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
+          temperature: 0.2
+      embedding:
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536
+        initialize-schema: true
+
+server:
+  port: 8086
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  tracing:
+    sampling:
+      probability: 1.0
+
+banknova:
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+  ai:
+    rag:
+      top-k: ${AI_RAG_TOP_K:5}
+      similarity-threshold: ${AI_RAG_SIMILARITY_THRESHOLD:0.55}
+      ingest-on-startup: ${AI_INGEST_ON_STARTUP:true}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+  show-actuator: false
+
+logging:
+  level:
+    org.springframework.security: INFO
+    org.springframework.ai: INFO
+    com.banknova.ai: DEBUG
