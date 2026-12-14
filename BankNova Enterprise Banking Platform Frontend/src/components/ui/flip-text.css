@@ -1,0 +1,87 @@
+/* Letter-by-letter 3D flip animation: each letter tips up out of view, the next word tips down into place. */
+
+@keyframes rw-in {
+  from {
+    transform: rotateX(-90deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes rw-out {
+  from {
+    transform: none;
+  }
+  to {
+    transform: rotateX(90deg);
+  }
+}
+
+.rw {
+  display: inline-grid;
+  vertical-align: bottom;
+  perspective: 1000px;
+}
+
+.rw-word {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.rw-letter {
+  display: inline-block;
+  transform-origin: center center 25px;
+  backface-visibility: hidden;
+}
+
+.rw-word[data-state="show"] {
+  opacity: 1;
+}
+
+.rw-word[data-state="in"] {
+  opacity: 1;
+}
+.rw-word[data-state="in"] .rw-letter {
+  animation: rw-in 0.38s ease both;
+  animation-delay: calc(340ms + var(--i, 0) * 70ms);
+}
+
+.rw-word[data-state="out"] {
+  opacity: 1;
+}
+.rw-word[data-state="out"] .rw-letter {
+  animation: rw-out 0.32s cubic-bezier(0.6, 0, 0.7, 0.2) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.rw-word[data-state="wait"] .rw-letter {
+  transform: rotateX(-90deg);
+}
+
+.rw-flip {
+  display: inline-flex;
+  white-space: nowrap;
+  perspective: 1000px;
+}
+.rw-flip .rw-letter {
+  transform: rotateX(-90deg);
+}
+.rw-flip[data-on="true"] .rw-letter {
+  animation: rw-in 0.45s ease both;
+  animation-delay: calc(var(--d, 0ms) + var(--i, 0) * 50ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-word[data-state="out"],
+  .rw-word[data-state="wait"] {
+    display: none;
+  }
+  .rw-word .rw-letter,
+  .rw-flip .rw-letter {
+    animation: none !important;
+    transform: none !important;
+  }
+}
