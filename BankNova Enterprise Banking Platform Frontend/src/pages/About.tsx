@@ -178,7 +178,7 @@ export default function AboutPage() {
       </section>
 
       {/* Journey Timeline */}
-      <section className="bg-[#F5F5F7] px-4 py-24 sm:px-6 lg:px-8">
+      <section className="apple-bg-surface px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <AppleReveal className="mb-16 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0071E3]">
@@ -219,7 +219,7 @@ export default function AboutPage() {
       </section>
 
       {/* Core Values */}
-      <section className="bg-white px-4 py-24 sm:px-6 lg:px-8">
+      <section className="apple-bg-light px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <AppleReveal className="mb-16 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0071E3]">
@@ -257,7 +257,7 @@ export default function AboutPage() {
       </section>
 
       {/* Monumental Statistics */}
-      <section className="bg-[#000000] px-4 py-24 text-white sm:px-6 lg:px-8">
+      <section className="apple-bg-dark px-4 py-24 text-white sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <AppleReveal className="mb-16 text-center">
             <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
@@ -294,7 +294,7 @@ export default function AboutPage() {
       </section>
 
       {/* Vision + CTA */}
-      <section className="bg-white px-4 py-24 sm:px-6 lg:px-8">
+      <section className="apple-bg-light px-4 py-24 sm:px-6 lg:px-8">
         <AppleReveal className="mx-auto max-w-4xl text-center">
           <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#1D1D1F] sm:text-5xl">
             The Future of Personal Banking.

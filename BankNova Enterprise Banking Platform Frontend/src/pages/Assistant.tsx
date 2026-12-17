@@ -451,7 +451,7 @@ export default function AssistantPage() {
   }
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] flex-col overflow-hidden bg-[#F5F5F7]">
+    <div className="apple-bg-workspace flex h-[calc(100vh-4rem)] flex-col overflow-hidden">
       <div className="mx-auto grid min-h-0 w-full max-w-7xl flex-1 gap-5 overflow-hidden px-4 py-4 sm:px-6 lg:grid-cols-[290px_1fr] lg:px-8">
         {/* Left Sidebar */}
         <aside className="hidden min-h-0 flex-col overflow-hidden rounded-[26px] border border-black/[0.06] bg-white shadow-card lg:flex">
@@ -598,7 +598,7 @@ export default function AssistantPage() {
           </div>
 
           {/* Messages Scroll Area */}
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#FBFBFD] px-4 py-6 sm:px-6">
+          <div className="apple-bg-chat min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6 sm:px-6">
             <div className="mx-auto max-w-3xl space-y-5">
               {/* Starter Suggestion Grid */}
               {isStarterState && (

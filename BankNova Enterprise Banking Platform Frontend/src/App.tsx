@@ -47,7 +47,7 @@ export default function App() {
               </ProtectedRoute>
             </Route>
             <Route>
-              <div className="flex min-h-[72vh] flex-col items-center justify-center px-4 text-center">
+              <div className="apple-bg-workspace flex min-h-[72vh] flex-col items-center justify-center px-4 text-center">
                 <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-black/[0.06] bg-white text-[#0071E3] shadow-elevated">
                   <Compass className="h-7 w-7" />
                 </div>

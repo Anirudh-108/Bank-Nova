@@ -76,20 +76,175 @@
     -webkit-backdrop-filter: saturate(180%) blur(20px);
   }
 
-  /* Apple Editorial Hero Canvas */
+  /* Apple Editorial Hero Canvas — silky atmospheric light wash */
   .hero-gradient {
-    background:
+    background-color: #fbfbfd;
+    background-image:
       radial-gradient(
-        ellipse 75% 55% at 50% -10%,
-        rgba(0, 113, 227, 0.08),
+        ellipse 85% 60% at 50% -12%,
+        rgba(0, 113, 227, 0.12),
+        transparent 62%
+      ),
+      radial-gradient(
+        ellipse 55% 48% at 92% 18%,
+        rgba(129, 140, 248, 0.1),
         transparent 60%
       ),
       radial-gradient(
-        ellipse 50% 40% at 85% 15%,
-        rgba(99, 102, 241, 0.05),
+        ellipse 50% 45% at 8% 28%,
+        rgba(56, 189, 248, 0.09),
+        transparent 58%
+      ),
+      linear-gradient(180deg, #ffffff 0%, #f9fafc 52%, #f2f4f8 100%);
+  }
+
+  /* Apple-Style Light Editorial Canvas — pearl & soft sapphire wash */
+  .apple-bg-light {
+    background-color: #ffffff;
+    background-image:
+      radial-gradient(
+        ellipse 80% 55% at 50% 0%,
+        rgba(0, 113, 227, 0.055),
+        transparent 65%
+      ),
+      radial-gradient(
+        ellipse 50% 45% at 95% 88%,
+        rgba(129, 140, 248, 0.055),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 45% 40% at 5% 80%,
+        rgba(56, 189, 248, 0.045),
+        transparent 58%
+      ),
+      linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
+  }
+
+  /* Apple-Style Titanium Surface Canvas — smooth frosted silver mesh */
+  .apple-bg-surface {
+    background-color: #f5f5f7;
+    background-image:
+      radial-gradient(
+        ellipse 70% 52% at 12% 6%,
+        rgba(0, 113, 227, 0.075),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 48% at 90% 92%,
+        rgba(129, 140, 248, 0.07),
+        transparent 58%
+      ),
+      radial-gradient(
+        ellipse 48% 40% at 82% 14%,
+        rgba(56, 189, 248, 0.055),
         transparent 55%
       ),
-      linear-gradient(180deg, #ffffff 0%, #fbfbfd 55%, #f5f5f7 100%);
+      linear-gradient(180deg, #f5f6fa 0%, #f2f3f7 100%);
+  }
+
+  /* Auth showcase panel — deep sapphire-to-teal brand gradient */
+  .auth-showcase-canvas {
+    background-color: #06223f;
+    background-image:
+      radial-gradient(
+        ellipse 80% 55% at 100% 0%,
+        rgba(56, 189, 248, 0.28),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 70% 50% at 0% 100%,
+        rgba(16, 185, 129, 0.22),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 45% at 40% 40%,
+        rgba(0, 113, 227, 0.3),
+        transparent 65%
+      ),
+      linear-gradient(160deg, #0a2a4f 0%, #06223f 55%, #052233 100%);
+  }
+
+  /* Apple-Style Dark Studio Canvas — velvety obsidian with studio lighting */
+  .apple-bg-dark {
+    background-color: #050507;
+    background-image:
+      radial-gradient(
+        ellipse 78% 50% at 50% -8%,
+        rgba(0, 113, 227, 0.24),
+        transparent 62%
+      ),
+      radial-gradient(
+        ellipse 52% 45% at 90% 85%,
+        rgba(99, 102, 241, 0.14),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 45% 40% at 8% 75%,
+        rgba(14, 165, 233, 0.1),
+        transparent 58%
+      ),
+      linear-gradient(180deg, #06070a 0%, #000000 100%);
+  }
+
+  /* Apple-Style Customer Workspace Canvas (iCloud / macOS frosted ambient mesh) */
+  .apple-bg-workspace {
+    background-color: #f4f5f8;
+    background-image:
+      radial-gradient(
+        ellipse 72% 48% at 86% -6%,
+        rgba(0, 113, 227, 0.11),
+        transparent 58%
+      ),
+      radial-gradient(
+        ellipse 58% 46% at 6% 94%,
+        rgba(129, 140, 248, 0.085),
+        transparent 58%
+      ),
+      radial-gradient(
+        ellipse 48% 38% at 14% 12%,
+        rgba(56, 189, 248, 0.065),
+        transparent 56%
+      ),
+      linear-gradient(180deg, #f7f8fb 0%, #f1f3f8 100%);
+  }
+
+  /* Apple-Style Executive Admin Console Canvas */
+  .apple-bg-workspace-admin {
+    background-color: #f3f5f8;
+    background-image:
+      radial-gradient(
+        ellipse 70% 46% at 14% -8%,
+        rgba(0, 113, 227, 0.11),
+        transparent 58%
+      ),
+      radial-gradient(
+        ellipse 54% 44% at 92% 16%,
+        rgba(16, 185, 129, 0.07),
+        transparent 56%
+      ),
+      radial-gradient(
+        ellipse 52% 42% at 78% 96%,
+        rgba(99, 102, 241, 0.08),
+        transparent 58%
+      ),
+      linear-gradient(180deg, #f6f8fb 0%, #eff2f7 100%);
+  }
+
+  /* Apple-Style AI Concierge Chat Canvas */
+  .apple-bg-chat {
+    background-color: #fbfbfd;
+    background-image:
+      radial-gradient(
+        ellipse 68% 44% at 50% 0%,
+        rgba(0, 113, 227, 0.065),
+        transparent 64%
+      ),
+      radial-gradient(
+        ellipse 45% 38% at 92% 96%,
+        rgba(129, 140, 248, 0.055),
+        transparent 60%
+      ),
+      linear-gradient(180deg, #ffffff 0%, #f8f9fc 100%);
   }
 
   /* Apple Titanium / Obsidian Card Finishes */

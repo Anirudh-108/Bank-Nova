@@ -609,7 +609,7 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#F5F5F7]">
+    <div className="apple-bg-workspace min-h-[calc(100vh-4rem)]">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[248px_1fr] lg:px-8 lg:py-8">
         {/* Desktop Sidebar */}
         <aside className="hidden lg:block">

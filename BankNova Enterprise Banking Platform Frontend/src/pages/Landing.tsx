@@ -29,6 +29,7 @@ import {
   ParallaxStage,
   ScrollProgressBar,
 } from "@/components/motion/AppleMotion";
+import { BorderBeam } from "@/components/lightswind/border-beam";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Counter from "@/components/ui/Counter";
@@ -223,15 +224,37 @@ export default function LandingPage() {
 
       {/* ACT 1 — Minimalist Apple-Style Centerpiece Hero */}
       <section className="hero-gradient relative overflow-hidden px-4 pb-24 pt-16 sm:px-6 sm:pt-24 lg:px-8 lg:pb-32 lg:pt-28">
-        <div className="mx-auto max-w-5xl text-center">
+        {/* Subtle Apple-style soft ambient light blooms */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div className="absolute -left-24 top-20 h-80 w-80 rounded-full bg-[#0071E3]/[0.07] blur-3xl" />
+          <div className="absolute -right-24 top-12 h-96 w-96 rounded-full bg-[#818CF8]/[0.08] blur-3xl" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-5xl text-center">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: APPLE_EASE }}
-            className="mb-7 inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white/85 px-4 py-1.5 text-xs font-medium tracking-[-0.01em] text-[#1D1D1F] shadow-xs backdrop-blur-xl"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.45, ease: APPLE_EASE }}
+            className="group relative mb-7 inline-flex items-center gap-2.5 rounded-full border border-[#0071E3]/15 bg-white/90 py-1.5 pl-2 pr-4 text-xs font-medium tracking-[-0.01em] text-[#1D1D1F] shadow-[0_4px_20px_-4px_rgba(0,113,227,0.14),0_1px_2px_rgba(0,0,0,0.04)] backdrop-blur-xl transition-[border-color,box-shadow] duration-300 hover:border-[#0071E3]/30 hover:shadow-[0_8px_24px_-4px_rgba(0,113,227,0.22)]"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#0071E3]" />
-            <span>Enterprise Banking · Policy-Grounded RAG AI</span>
+            <BorderBeam
+              duration={4.5}
+              borderThickness={1.5}
+              colorFrom="#0071E3"
+              colorTo="#38BDF8"
+            />
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-[#0071E3]/15 to-[#38BDF8]/15 text-[#0071E3] ring-1 ring-[#0071E3]/20">
+              <Sparkles className="h-3 w-3" />
+            </span>
+            <span className="font-semibold text-[#1D1D1F]">
+              Enterprise Banking
+            </span>
+            <span className="h-3 w-px bg-black/10" aria-hidden="true" />
+            <span className="bg-gradient-to-r from-[#0071E3] to-[#0051A8] bg-clip-text font-semibold text-transparent">
+              Policy-Grounded RAG AI
+            </span>
           </motion.div>
 
           <motion.h1
@@ -457,7 +480,7 @@ export default function LandingPage() {
       </section>
 
       {/* ACT 3 — Obsidian Sticky Storytelling Showcase (Apple Pro Section) */}
-      <section className="relative bg-[#000000] py-28 text-white lg:py-36">
+      <section className="apple-bg-dark relative py-28 text-white lg:py-36">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AppleReveal className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2997FF]">
@@ -732,7 +755,7 @@ export default function LandingPage() {
       </section>
 
       {/* ACT 4 — Apple-Style Compact Bento Grid ("Built for every financial goal") */}
-      <section className="bg-[#F5F5F7] py-24 lg:py-28">
+      <section className="apple-bg-surface py-24 lg:py-28">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <AppleReveal className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0071E3]">
@@ -889,7 +912,7 @@ export default function LandingPage() {
       </section>
 
       {/* ACT 5 — Impact by the Numbers */}
-      <section className="bg-white py-28 lg:py-32">
+      <section className="apple-bg-light py-28 lg:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AppleReveal className="mx-auto max-w-2xl text-center">
             <h2 className="font-display text-4xl font-semibold tracking-[-0.035em] text-[#1D1D1F] sm:text-5xl">
@@ -925,7 +948,7 @@ export default function LandingPage() {
       </section>
 
       {/* ACT 6 — Three Steps + Philosophy */}
-      <section className="bg-[#F5F5F7] py-28">
+      <section className="apple-bg-surface py-28">
         <div className="mx-auto max-w-7xl space-y-24 px-4 sm:px-6 lg:px-8">
           <div>
             <AppleReveal className="mx-auto max-w-2xl text-center">
@@ -1071,7 +1094,7 @@ export default function LandingPage() {
       </section>
 
       {/* ACT 7 — Final Obsidian Executive CTA */}
-      <section className="bg-white px-4 py-24 sm:px-6 lg:px-8">
+      <section className="apple-bg-light px-4 py-24 sm:px-6 lg:px-8">
         <AppleReveal>
           <div className="bank-card-navy relative mx-auto max-w-6xl overflow-hidden rounded-[36px] px-6 py-20 text-center text-white shadow-bank-card sm:px-14 sm:py-24">
             <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#0071E3]/30 blur-3xl" />
