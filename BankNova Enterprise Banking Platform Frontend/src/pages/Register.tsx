@@ -17,6 +17,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { APPLE_EASE } from "@/lib/animations";
 
 export default function RegisterPage() {
   const [, setLocation] = useLocation();
@@ -52,33 +53,42 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="grid min-h-screen bg-background lg:grid-cols-12">
-      {/* Left Brand Panel */}
-      <div className="bank-card-navy relative hidden flex-col justify-between overflow-hidden p-10 text-white lg:col-span-5 lg:flex xl:p-14">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sky-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-teal-400/15 blur-3xl" />
+    <div className="grid min-h-screen bg-[#F5F5F7] lg:grid-cols-12">
+      {/* Left Obsidian Brand Panel */}
+      <div className="bank-card-navy relative hidden flex-col justify-between overflow-hidden p-12 text-white lg:col-span-5 lg:flex xl:p-16">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#0071E3]/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-emerald-500/15 blur-3xl" />
 
         <div className="relative z-10">
           <Link href="/" className="inline-flex">
-            <BrandLogo variant="onDark" imgClassName="h-10 w-10" textClassName="text-2xl" />
+            <BrandLogo
+              variant="onDark"
+              imgClassName="h-9 w-9"
+              textClassName="text-xl"
+            />
           </Link>
         </div>
 
-        <div className="relative z-10 space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-sky-200 backdrop-blur">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, ease: APPLE_EASE }}
+          className="relative z-10 space-y-6"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/90 backdrop-blur-xl">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
             Instant Digital Onboarding
           </div>
-          <h1 className="font-outfit text-4xl font-semibold leading-tight tracking-tight">
+          <h1 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em]">
             Open your BankNova profile in minutes.
           </h1>
-          <p className="max-w-md text-sm leading-relaxed text-sky-100/75">
+          <p className="max-w-md text-[15px] leading-relaxed text-white/65">
             Create your secure customer identity once to open Savings or Current
             accounts, move money reliably, and chat with our policy-grounded AI
             Concierge.
           </p>
 
-          <ul className="space-y-3 pt-2 text-sm text-sky-100/90">
+          <ul className="space-y-3 pt-2 text-sm text-white/85">
             {[
               "Zero-paperwork Savings & Current accounts",
               "Real-time alerts and loan application tracking",
@@ -90,9 +100,9 @@ export default function RegisterPage() {
               </li>
             ))}
           </ul>
-        </div>
+        </motion.div>
 
-        <div className="relative z-10 flex items-center gap-2 text-xs text-sky-200/70">
+        <div className="relative z-10 flex items-center gap-2 text-xs text-white/50">
           <Lock className="h-3.5 w-3.5" />
           <span>Your personal data is never sold · BankNova Privacy First</span>
         </div>
@@ -103,11 +113,11 @@ export default function RegisterPage() {
         <div className="mx-auto w-full max-w-md">
           <div className="mb-8 flex items-center justify-between lg:justify-end">
             <Link href="/" className="lg:hidden">
-              <BrandLogo imgClassName="h-9 w-9" textClassName="text-xl" />
+              <BrandLogo imgClassName="h-8 w-8" textClassName="text-lg" />
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-brand-navy"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6E6E73] transition hover:text-[#1D1D1F]"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to home
@@ -115,20 +125,20 @@ export default function RegisterPage() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-elevated sm:p-8"
+            transition={{ duration: 0.55, ease: APPLE_EASE }}
+            className="rounded-[28px] border border-black/[0.06] bg-white p-7 shadow-elevated sm:p-9"
           >
-            <div className="mb-6">
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand">
+            <div className="mb-7">
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0071E3]">
                 <Sparkles className="h-3.5 w-3.5" />
                 New Customer Profile
               </p>
-              <h2 className="mt-1.5 font-outfit text-2xl font-semibold text-brand-navy">
-                Create your account
+              <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-[#1D1D1F]">
+                Create your account.
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1.5 text-sm text-[#6E6E73]">
                 Join BankNova and start banking with clarity.
               </p>
             </div>
@@ -188,7 +198,7 @@ export default function RegisterPage() {
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brand-navy"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#86868B] transition hover:text-[#1D1D1F]"
                   >
                     {showPassword ? (
                       <EyeOff className="h-4 w-4" />
@@ -201,7 +211,7 @@ export default function RegisterPage() {
 
               {error && (
                 <div
-                  className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700"
+                  className="rounded-2xl border border-rose-500/20 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700"
                   role="alert"
                 >
                   {error}
@@ -209,14 +219,19 @@ export default function RegisterPage() {
               )}
               {success && (
                 <div
-                  className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-700"
+                  className="rounded-2xl border border-emerald-500/20 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-700"
                   role="status"
                 >
                   {success}
                 </div>
               )}
 
-              <Button type="submit" size="lg" className="w-full" disabled={loading}>
+              <Button
+                type="submit"
+                size="lg"
+                className="mt-1 w-full"
+                disabled={loading}
+              >
                 {loading ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -228,11 +243,11 @@ export default function RegisterPage() {
               </Button>
             </form>
 
-            <p className="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-500">
+            <p className="mt-7 border-t border-black/[0.06] pt-5 text-center text-sm text-[#6E6E73]">
               Already have an account?{" "}
               <Link
                 href="/login"
-                className="font-semibold text-brand hover:text-brand-premium hover:underline"
+                className="font-medium text-[#0071E3] hover:underline"
               >
                 Sign in
               </Link>
