@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import {
   ArrowRight,
@@ -22,36 +22,22 @@ import {
   Wallet,
   Zap,
 } from "lucide-react";
-import { BorderBeam } from "@/components/lightswind/border-beam";
+import {
+  AppleReveal,
+  AppleStagger,
+  AppleStaggerItem,
+  ParallaxStage,
+  ScrollProgressBar,
+} from "@/components/motion/AppleMotion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import Counter from "@/components/ui/Counter";
-import { FlipText, RotatingWords } from "@/components/ui/flip-text";
+import { RotatingWords } from "@/components/ui/flip-text";
 import { useAuth } from "@/context/AuthContext";
-import {
-  useScrollAnimation,
-  useStaggerAnimation,
-} from "@/hooks/useScrollAnimation";
+import { APPLE_EASE } from "@/lib/animations";
 import { homePathFor } from "@/lib/authPaths";
+import { cn } from "@/lib/utils";
 import Footer from "@/pages/Footer";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: "easeOut" },
-  },
-};
 
 const trustLogos = [
   {
@@ -153,50 +139,76 @@ const statistics = [
     numericValue: 120000,
     suffix: "+",
     label: "Accounts Opened",
-    icon: <Wallet className="h-5 w-5" />,
     description: "Savings & current under management",
   },
   {
     numericValue: 850000,
     suffix: "+",
     label: "Transfers Settled",
-    icon: <BarChart3 className="h-5 w-5" />,
-    description: "Saga-backed money movement",
+    description: "Saga-backed atomic money movement",
   },
   {
     numericValue: 99,
     suffix: "%",
     label: "Uptime Target",
-    icon: <Target className="h-5 w-5" />,
-    description: "Gateway & core services",
+    description: "Gateway & core microservices",
   },
   {
     numericValue: 45000,
     suffix: "+",
     label: "AI Answers Grounded",
-    icon: <Brain className="h-5 w-5" />,
     description: "RAG citations from BankNova policy",
   },
 ];
 
+const storyChapters = [
+  {
+    id: "banking",
+    eyebrow: "01 · Core Banking",
+    title: "Open accounts and move money with effortless precision.",
+    description:
+      "Register once, open savings or current accounts instantly, and execute transfers with Kafka-backed saga reliability — so every debit and credit settles atomically.",
+    points: [
+      { icon: Wallet, text: "Instant Savings & Current account provisioning" },
+      { icon: Landmark, text: "Saga-orchestrated atomic money movement" },
+      { icon: Eye, text: "Real-time balances, privacy toggle & status tracking" },
+    ],
+  },
+  {
+    id: "visibility",
+    eyebrow: "02 · Financial Visibility",
+    title: "See your entire financial world in one serene view.",
+    description:
+      "Track cash flow velocity, account mix, loan underwriting status, and real-time notifications inside an executive dashboard crafted for total clarity.",
+    points: [
+      { icon: PieChart, text: "Portfolio balance & account mix at a glance" },
+      { icon: BarChart3, text: "Searchable transfer ledger & CSV statements" },
+      { icon: TrendingUp, text: "Live EMI estimator & loan portfolio tracking" },
+    ],
+  },
+  {
+    id: "concierge",
+    eyebrow: "03 · RAG AI Concierge",
+    title: "Intelligence grounded in official banking policy.",
+    description:
+      "BankNova Concierge uses retrieval-augmented generation (RAG) to answer fee schedules, transfer limits, loan FAQs, and KYC questions — citing verified documents every time.",
+    points: [
+      { icon: MessageSquare, text: "Conversational guidance tailored to banking" },
+      { icon: BookOpen, text: "Grounded directly in official fee & limit docs" },
+      { icon: Shield, text: "Explicit source citations — zero generic guesswork" },
+    ],
+  },
+] as const;
+
 export default function LandingPage() {
   const { user, loading } = useAuth();
   const [, setLocation] = useLocation();
+  const [activeChapter, setActiveChapter] = useState(0);
 
   // Signed-in users never see the marketing home; send them to their workspace.
   useEffect(() => {
     if (!loading && user) setLocation(homePathFor(user));
   }, [loading, user, setLocation]);
-
-  const logosContainerAnim = useScrollAnimation({ animationType: "fadeIn" });
-  const featureStagger = useStaggerAnimation();
-  const beliefsSectionAnim = useScrollAnimation({ animationType: "fadeIn" });
-  const beliefsStagger = useStaggerAnimation();
-  const howItWorksAnim = useScrollAnimation({ animationType: "fadeIn" });
-  const stepsStagger = useStaggerAnimation();
-  const useCasesAnim = useScrollAnimation({ animationType: "fadeIn" });
-  const useCasesStagger = useStaggerAnimation();
-  const ctaAnim = useScrollAnimation({ animationType: "slideUp" });
 
   const dashboardHref = user ? homePathFor(user) : "/register";
   const assistantHref = user ? "/assistant" : "/register";
@@ -206,214 +218,234 @@ export default function LandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Executive 2-Column Hero */}
-      <section className="relative overflow-hidden px-4 pb-20 pt-14 sm:px-6 lg:px-8 lg:pb-28 lg:pt-20">
-        <div className="pointer-events-none absolute inset-0 hero-gradient" />
-        <div className="pointer-events-none absolute inset-0 financial-grid-bg opacity-60" />
+    <div className="min-h-screen bg-white text-[#1D1D1F]">
+      <ScrollProgressBar />
 
-        <motion.div
-          className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12"
-          initial="hidden"
-          animate="visible"
-          variants={containerVariants}
-        >
-          {/* Left Copy */}
-          <motion.div variants={itemVariants} className="lg:col-span-6">
-            <div className="relative mb-6 inline-flex items-center rounded-full border border-slate-200/90 bg-white/95 px-4 py-2 text-xs font-semibold text-brand-navy shadow-xs backdrop-blur sm:text-sm">
-              <Sparkles className="mr-2 h-4 w-4 text-brand" />
-              Enterprise Banking + Policy-Grounded RAG AI
-              <BorderBeam
-                duration={9}
-                colorFrom="#0B5CAD"
-                colorTo="#1A6FDB"
-                borderThickness={2}
-              />
-            </div>
-
-            <h1 className="font-outfit text-4xl font-semibold tracking-tight text-brand-navy sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
-              Modern banking built for
-              <span className="mt-1.5 block bg-gradient-to-r from-brand to-brand-premium bg-clip-text text-transparent">
-                clarity &amp; speed.
-              </span>
-            </h1>
-            <div className="mt-4 font-outfit text-2xl font-semibold tracking-tight text-brand-navy sm:text-3xl">
-              Engineered for&nbsp;
-              <RotatingWords
-                words={[
-                  "Smart Decisions.",
-                  "Trusted Transfers.",
-                  "Policy-Grounded AI.",
-                  "Everyday Clarity.",
-                ]}
-                className="text-brand"
-              />
-            </div>
-
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              BankNova unifies savings & current accounts, saga-orchestrated
-              transfers, loans, and real-time alerts behind an enterprise API
-              gateway — paired with an AI Concierge that cites official policy
-              documents.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3.5">
-              <Button
-                size="lg"
-                className="group px-7"
-                onClick={() => setLocation(dashboardHref)}
-              >
-                {user ? "Open Dashboard" : "Open an Account"}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="group px-7"
-                onClick={() => setLocation(assistantHref)}
-              >
-                <Sparkles className="h-4 w-4 text-brand" />
-                {user ? "Ask AI Concierge" : "Try AI Concierge"}
-              </Button>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-brand-green" />
-                JWT & Google OAuth 2.0
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Lock className="h-4 w-4 text-brand" />
-                Kafka Saga Ledger
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-brand-green" />
-                Verified RAG Citations
-              </span>
-            </div>
+      {/* ACT 1 — Minimalist Apple-Style Centerpiece Hero */}
+      <section className="hero-gradient relative overflow-hidden px-4 pb-24 pt-16 sm:px-6 sm:pt-24 lg:px-8 lg:pb-32 lg:pt-28">
+        <div className="mx-auto max-w-5xl text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: APPLE_EASE }}
+            className="mb-7 inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white/85 px-4 py-1.5 text-xs font-medium tracking-[-0.01em] text-[#1D1D1F] shadow-xs backdrop-blur-xl"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-[#0071E3]" />
+            <span>Enterprise Banking · Policy-Grounded RAG AI</span>
           </motion.div>
 
-          {/* Right Realistic Banking Preview */}
-          <motion.div variants={itemVariants} className="lg:col-span-6">
-            <div className="relative mx-auto max-w-lg lg:max-w-none">
-              <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-brand/15 via-sky-200/20 to-teal-300/20 blur-2xl" />
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.08, ease: APPLE_EASE }}
+            className="font-display text-5xl font-semibold tracking-[-0.04em] text-[#1D1D1F] sm:text-6xl lg:text-[4.75rem] lg:leading-[1.08]"
+          >
+            Modern banking.
+            <span className="mt-1 block bg-gradient-to-r from-[#1D1D1F] via-[#0071E3] to-[#0051A8] bg-clip-text pb-2 text-transparent">
+              Reimagined for clarity.
+            </span>
+          </motion.h1>
 
-              <div className="relative space-y-4">
-                {/* Virtual BankNova Card */}
-                <div className="bank-card-navy relative overflow-hidden rounded-3xl p-6 text-white shadow-bank-card sm:p-7">
-                  <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-sky-400/20 blur-2xl" />
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-widest text-sky-200/80">
-                        BankNova Private Savings
-                      </p>
-                      <p className="mt-2 font-outfit text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
-                        ₹4,82,950.00
-                      </p>
-                    </div>
-                    <span className="rounded-full bg-emerald-400/20 px-3 py-1 text-[11px] font-semibold text-emerald-200">
-                      ACTIVE
-                    </span>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.16, ease: APPLE_EASE }}
+            className="mt-5 font-display text-xl font-medium tracking-[-0.02em] text-[#6E6E73] sm:text-2xl"
+          >
+            Engineered for&nbsp;
+            <RotatingWords
+              words={[
+                "Smart Decisions.",
+                "Trusted Transfers.",
+                "Policy-Grounded AI.",
+                "Everyday Clarity.",
+              ]}
+              className="font-semibold text-[#1D1D1F]"
+            />
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.24, ease: APPLE_EASE }}
+            className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#6E6E73] sm:text-[19px] sm:leading-[1.55]"
+          >
+            BankNova unifies savings &amp; current accounts, saga-orchestrated
+            transfers, loans, and real-time alerts — paired with an AI Concierge
+            that cites official policy documents.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.32, ease: APPLE_EASE }}
+            className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
+          >
+            <Button
+              size="lg"
+              className="group px-8"
+              onClick={() => setLocation(dashboardHref)}
+            >
+              {user ? "Open Dashboard" : "Open an Account"}
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="px-8"
+              onClick={() => setLocation(assistantHref)}
+            >
+              <Sparkles className="h-4 w-4 text-[#0071E3]" />
+              {user ? "Ask AI Concierge" : "Try AI Concierge"}
+            </Button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.42, ease: APPLE_EASE }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-xs font-medium text-[#86868B]"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-4 w-4 text-emerald-600" />
+              JWT &amp; Google OAuth 2.0
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Lock className="h-4 w-4 text-[#0071E3]" />
+              Kafka Saga Ledger
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              Verified RAG Citations
+            </span>
+          </motion.div>
+        </div>
+
+        {/* Scroll-Linked Parallax Banking Stage */}
+        <ParallaxStage
+          yRange={[36, -32]}
+          scaleRange={[0.96, 1.015]}
+          className="mx-auto mt-16 max-w-5xl"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 40, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 1, delay: 0.35, ease: APPLE_EASE }}
+            className="relative rounded-[32px] border border-black/[0.07] bg-white/80 p-4 shadow-float backdrop-blur-2xl sm:p-6 lg:p-8"
+          >
+            <div className="grid gap-5 lg:grid-cols-12">
+              {/* Primary Titanium Card */}
+              <div className="bank-card-navy relative flex flex-col justify-between overflow-hidden rounded-[24px] p-7 text-white shadow-bank-card lg:col-span-7 sm:p-8">
+                <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[#0071E3]/25 blur-3xl" />
+                <div className="relative z-10 flex items-start justify-between">
+                  <div>
+                    <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/60">
+                      BankNova Private Savings
+                    </p>
+                    <p className="mt-3 font-display text-4xl font-semibold tracking-[-0.03em] tabular-nums sm:text-5xl">
+                      ₹4,82,950.00
+                    </p>
                   </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-sky-100/80">
-                    <span className="font-mono tracking-wider">
-                      BN10 •••• •••• 8842
+                  <span className="rounded-full border border-emerald-400/25 bg-emerald-400/15 px-3 py-1 text-[11px] font-medium tracking-wide text-emerald-300">
+                    ACTIVE
+                  </span>
+                </div>
+                <div className="relative z-10 mt-10 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-white/65">
+                  <span className="font-mono tracking-[0.12em]">
+                    BN10 •••• •••• 8842
+                  </span>
+                  <span className="font-medium text-white/90">
+                    Instant Saga Transfers
+                  </span>
+                </div>
+              </div>
+
+              {/* Stacked Live Settlement + AI Concierge Cards */}
+              <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+                <div className="rounded-[22px] border border-black/[0.06] bg-[#F5F5F7]/80 p-5 transition-colors hover:bg-[#F5F5F7]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium text-[#6E6E73]">
+                      Recent Settlement
                     </span>
-                    <span className="font-medium text-white/90">
-                      Instant Saga Transfers
+                    <Badge variant="success" className="text-[10px]">
+                      COMPLETED
+                    </Badge>
+                  </div>
+                  <div className="mt-4 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0071E3] shadow-xs">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-[#1D1D1F]">
+                          Rent &amp; Escrow
+                        </p>
+                        <p className="font-mono text-[11px] text-[#86868B]">
+                          TXN-90214
+                        </p>
+                      </div>
+                    </div>
+                    <span className="font-display text-base font-semibold text-[#1D1D1F] tabular-nums">
+                      ₹24,500
                     </span>
                   </div>
                 </div>
 
-                {/* Elevated Activity + AI Preview Row */}
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-4 shadow-elevated backdrop-blur">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-500">
-                        Recent Settlement
-                      </span>
-                      <Badge variant="success" className="text-[10px]">
-                        COMPLETED
-                      </Badge>
+                <div className="rounded-[22px] border border-[#0071E3]/15 bg-gradient-to-br from-[#FBFBFD] to-[#EBF4FF]/55 p-5">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1D1D1F] text-white">
+                      <Brain className="h-4 w-4" />
                     </div>
-                    <div className="mt-3 flex items-center justify-between">
-                      <div className="flex items-center gap-2.5">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-soft text-brand">
-                          <ArrowUpRight className="h-4 w-4" />
-                        </div>
-                        <div>
-                          <p className="text-xs font-semibold text-brand-navy">
-                            Rent & Escrow
-                          </p>
-                          <p className="font-mono text-[10px] text-slate-400">
-                            TXN-90214
-                          </p>
-                        </div>
-                      </div>
-                      <span className="font-outfit text-sm font-semibold text-brand-navy tabular-nums">
-                        ₹24,500
-                      </span>
-                    </div>
+                    <span className="text-xs font-semibold text-[#1D1D1F]">
+                      AI Concierge
+                    </span>
+                    <span className="ml-auto flex h-2 w-2 rounded-full bg-emerald-500" />
                   </div>
-
-                  <div className="rounded-2xl border border-brand/20 bg-white/95 p-4 shadow-elevated backdrop-blur">
-                    <div className="flex items-center gap-2">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-navy text-sky-200">
-                        <Brain className="h-3.5 w-3.5" />
-                      </div>
-                      <span className="text-xs font-semibold text-brand-navy">
-                        AI Concierge
-                      </span>
-                      <span className="ml-auto h-2 w-2 rounded-full bg-emerald-500" />
-                    </div>
-                    <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
-                      “Daily transfer limit is{" "}
-                      <strong className="text-brand-navy">₹1,00,000</strong> for
-                      verified accounts.”
-                    </p>
-                    <p className="mt-1.5 font-mono text-[10px] font-medium text-brand">
-                      [1] transfer-limits-policy.md
-                    </p>
-                  </div>
+                  <p className="mt-3 text-[13px] leading-relaxed text-[#6E6E73]">
+                    “Daily outbound transfer limit is{" "}
+                    <strong className="font-semibold text-[#1D1D1F]">
+                      ₹1,00,000
+                    </strong>{" "}
+                    for verified accounts.”
+                  </p>
+                  <p className="mt-2 font-mono text-[11px] font-medium text-[#0071E3]">
+                    [1] transfer-limits-policy.md
+                  </p>
                 </div>
               </div>
             </div>
           </motion.div>
-        </motion.div>
+        </ParallaxStage>
       </section>
 
-      {/* Trusted By Marquee */}
-      <motion.section
-        ref={logosContainerAnim.ref}
-        variants={logosContainerAnim.variants}
-        initial={logosContainerAnim.initial}
-        animate={logosContainerAnim.animate}
-        className="border-y border-slate-200/80 bg-white py-10"
-      >
+      {/* ACT 2 — Monochromatic Partner Strip */}
+      <section className="border-y border-black/[0.06] bg-[#FBFBFD] py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-stretch gap-6 overflow-hidden lg:flex-row lg:items-center lg:gap-8">
+          <div className="flex flex-col items-stretch gap-6 overflow-hidden lg:flex-row lg:items-center lg:gap-10">
             <div className="shrink-0 text-center lg:text-left">
-              <p className="font-outfit text-sm font-semibold uppercase tracking-wider text-slate-400">
-                Trusted by modern
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#86868B]">
+                Trusted worldwide
               </p>
-              <p className="font-outfit text-base font-semibold text-brand-navy">
-                financial teams worldwide
+              <p className="mt-0.5 text-sm font-medium text-[#1D1D1F]">
+                Built for modern financial teams
               </p>
             </div>
-            <div className="hidden h-12 w-px shrink-0 bg-slate-200 lg:block" />
-            <div className="min-w-0 flex-1 overflow-hidden">
-              <div className="flex w-max items-center gap-10 animate-scroll lg:gap-14">
+            <div className="hidden h-10 w-px shrink-0 bg-black/[0.08] lg:block" />
+            <div className="relative min-w-0 flex-1 overflow-hidden">
+              <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#FBFBFD] to-transparent" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#FBFBFD] to-transparent" />
+              <div className="flex w-max items-center gap-12 animate-scroll lg:gap-16">
                 {[...trustLogos, ...trustLogos].map((logo, index) => (
                   <div
                     key={`${logo.id}-${index}`}
-                    className="flex shrink-0 items-center gap-2.5 text-slate-400 transition-colors hover:text-brand-navy"
+                    className="flex shrink-0 items-center gap-2.5 text-[#86868B] transition-colors duration-300 hover:text-[#1D1D1F]"
                     role="img"
                     aria-label={logo.label}
                   >
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/90 bg-slate-50 text-brand shadow-xs">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-black/[0.04] text-current">
                       {logo.mark}
                     </div>
-                    <span className="font-outfit text-base font-medium tracking-wide whitespace-nowrap">
+                    <span className="text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap">
                       {logo.label}
                     </span>
                   </div>
@@ -422,642 +454,671 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
-      </motion.section>
+      </section>
 
-      {/* Feature Showcases */}
-      <motion.section
-        ref={featureStagger.container.ref}
-        variants={featureStagger.container.variants}
-        initial={featureStagger.container.initial}
-        animate={featureStagger.container.animate}
-        className="py-20 lg:py-24"
-      >
-        <div className="mx-auto max-w-7xl space-y-24 px-4 sm:px-6 lg:px-8">
-          {/* Showcase 1 */}
-          <motion.div
-            variants={featureStagger.item.variants}
-            className="grid items-center gap-12 lg:grid-cols-2"
-          >
-            <div>
-              <Badge variant="default" className="mb-4">
-                Core Banking
-              </Badge>
-              <h2 className="font-outfit text-3xl font-semibold tracking-tight text-brand-navy sm:text-4xl">
-                Open accounts and move money with confidence
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-slate-500">
-                Register once, open savings or current accounts, and execute
-                transfers with Kafka-backed saga reliability — so every debit
-                and credit settles consistently across microservices.
-              </p>
-              <div className="mt-6 space-y-3.5">
-                {[
-                  { icon: Wallet, text: "Instant Savings & Current account opening" },
-                  { icon: Landmark, text: "Saga-orchestrated atomic money movement" },
-                  { icon: Eye, text: "Real-time balances, privacy toggle & status tracking" },
-                ].map((row) => (
-                  <div key={row.text} className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand">
-                      <row.icon className="h-4 w-4" />
-                    </div>
-                    <span className="text-sm font-medium text-slate-600">
-                      {row.text}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+      {/* ACT 3 — Obsidian Sticky Storytelling Showcase (Apple Pro Section) */}
+      <section className="relative bg-[#000000] py-28 text-white lg:py-36">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AppleReveal className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2997FF]">
+              Designed from the core out
+            </p>
+            <h2 className="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl lg:leading-[1.06]">
+              Every detail engineered for financial clarity.
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-[#A1A1A6] sm:text-lg">
+              Explore how BankNova unifies core banking, real-time analytics,
+              and policy-grounded AI into one cohesive architecture.
+            </p>
+          </AppleReveal>
 
-            <div className="rounded-3xl border border-slate-200/80 bg-gradient-to-br from-brand-soft/80 to-white p-6 shadow-card sm:p-8">
-              <div className="space-y-3 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                    Active Accounts
-                  </span>
-                  <Badge variant="success">2 Active</Badge>
-                </div>
-                <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3.5">
-                  <div>
-                    <p className="font-outfit text-sm font-semibold text-brand-navy">
-                      Primary Savings
-                    </p>
-                    <p className="font-mono text-xs text-slate-400">BN100048291</p>
-                  </div>
-                  <p className="font-outfit text-base font-semibold text-brand tabular-nums">
-                    ₹3,24,500.00
+          {/* Interactive Chapter Selector Pills */}
+          <div className="mt-12 flex flex-wrap justify-center gap-2">
+            {storyChapters.map((ch, idx) => (
+              <button
+                key={ch.id}
+                type="button"
+                onClick={() => setActiveChapter(idx)}
+                className={cn(
+                  "rounded-full px-5 py-2 text-xs font-medium tracking-tight transition-all duration-300",
+                  activeChapter === idx
+                    ? "bg-white text-[#1D1D1F] shadow-sm"
+                    : "border border-white/15 bg-white/[0.06] text-[#A1A1A6] hover:bg-white/[0.12] hover:text-white",
+                )}
+              >
+                {ch.eyebrow}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-16 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+            {/* Left Scroll-Driven Narrative Chapters */}
+            <div className="space-y-12 lg:col-span-5 lg:space-y-24 lg:py-8">
+              {storyChapters.map((chapter, idx) => (
+                <motion.div
+                  key={chapter.id}
+                  onViewportEnter={() => setActiveChapter(idx)}
+                  viewport={{ amount: 0.55 }}
+                  onClick={() => setActiveChapter(idx)}
+                  className={cn(
+                    "cursor-pointer rounded-[28px] border p-7 transition-all duration-500",
+                    activeChapter === idx
+                      ? "border-white/20 bg-white/[0.07] opacity-100"
+                      : "border-white/[0.06] bg-white/[0.02] opacity-55 hover:opacity-85",
+                  )}
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2997FF]">
+                    {chapter.eyebrow}
                   </p>
-                </div>
-                <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3.5">
-                  <div>
-                    <p className="font-outfit text-sm font-semibold text-brand-navy">
-                      Business Current
-                    </p>
-                    <p className="font-mono text-xs text-slate-400">BN200091844</p>
-                  </div>
-                  <p className="font-outfit text-base font-semibold text-brand-green tabular-nums">
-                    ₹1,58,450.00
+                  <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
+                    {chapter.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed text-[#A1A1A6] sm:text-[15px]">
+                    {chapter.description}
                   </p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Showcase 2 */}
-          <motion.div
-            variants={featureStagger.item.variants}
-            className="grid items-center gap-12 lg:grid-cols-2"
-          >
-            <div className="lg:order-2">
-              <Badge variant="default" className="mb-4">
-                Financial Visibility
-              </Badge>
-              <h2 className="font-outfit text-3xl font-semibold tracking-tight text-brand-navy sm:text-4xl">
-                Visualize your complete financial health
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-slate-500">
-                Track balances, transfer velocity, loan underwriting status, and
-                real-time alerts in one executive dashboard designed for clarity.
-              </p>
-              <div className="mt-6 space-y-3.5">
-                {[
-                  { icon: PieChart, text: "Portfolio balance & account mix at a glance" },
-                  { icon: BarChart3, text: "Searchable transfer ledger & settlement states" },
-                  { icon: TrendingUp, text: "Built-in EMI estimator & loan portfolio tracking" },
-                ].map((row) => (
-                  <div key={row.text} className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand">
-                      <row.icon className="h-4 w-4" />
-                    </div>
-                    <span className="text-sm font-medium text-slate-600">
-                      {row.text}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:order-1">
-              <div className="rounded-3xl border border-slate-200/80 bg-gradient-to-br from-brand-soft/70 via-slate-50 to-white p-5 shadow-card sm:p-7">
-                <div className="space-y-4">
-                  {/* Weekly Settlement Bar Chart */}
-                  <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-xs font-medium text-slate-400">
-                          Monthly Settlement Activity
-                        </p>
-                        <p className="mt-1 font-outfit text-2xl font-semibold text-brand-navy tabular-nums">
-                          ₹6,42,000
-                        </p>
-                      </div>
-                      <Badge variant="default">+14.2% MoM</Badge>
-                    </div>
-
-                    <div className="mt-5 grid h-36 grid-cols-7 items-end gap-2.5 border-b border-slate-100 pb-2">
-                      {[
-                        { day: "Mon", pct: 44, val: "₹62k" },
-                        { day: "Tue", pct: 68, val: "₹94k" },
-                        { day: "Wed", pct: 52, val: "₹74k" },
-                        { day: "Thu", pct: 82, val: "₹1.1L" },
-                        { day: "Fri", pct: 64, val: "₹88k" },
-                        { day: "Sat", pct: 95, val: "₹1.3L" },
-                        { day: "Sun", pct: 76, val: "₹84k" },
-                      ].map((bar) => (
-                        <div
-                          key={bar.day}
-                          className="group flex h-full flex-col items-center justify-end gap-1.5"
-                        >
-                          <span className="text-[10px] font-medium text-slate-400 opacity-0 transition-opacity group-hover:opacity-100">
-                            {bar.val}
-                          </span>
-                          <div className="flex h-24 w-full items-end">
-                            <div
-                              className="w-full rounded-t-lg bg-gradient-to-t from-brand-premium via-brand to-sky-400 transition-all duration-300 group-hover:brightness-110"
-                              style={{ height: `${bar.pct}%` }}
-                            />
-                          </div>
-                          <span className="text-[11px] font-medium text-slate-500">
-                            {bar.day}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Secondary Mini Graphs: Balance Trend Sparkline + Account Mix */}
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-medium text-slate-500">
-                          Balance Trend
-                        </span>
-                        <span className="font-mono text-[11px] font-semibold text-brand">
-                          6M
-                        </span>
-                      </div>
-                      <svg
-                        viewBox="0 0 180 56"
-                        className="mt-3 h-14 w-full overflow-visible"
-                        aria-label="Balance growth trend"
+                  <ul className="mt-6 space-y-3">
+                    {chapter.points.map((row) => (
+                      <li
+                        key={row.text}
+                        className="flex items-center gap-3 text-sm text-white/85"
                       >
-                        <defs>
-                          <linearGradient id="bnTrendFill" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#0B5CAD" stopOpacity="0.24" />
-                            <stop offset="100%" stopColor="#0B5CAD" stopOpacity="0" />
-                          </linearGradient>
-                        </defs>
-                        <path
-                          d="M0 44 C26 40, 42 32, 66 34 C90 36, 112 18, 138 16 C156 14, 168 8, 180 6 L180 56 L0 56 Z"
-                          fill="url(#bnTrendFill)"
-                        />
-                        <path
-                          d="M0 44 C26 40, 42 32, 66 34 C90 36, 112 18, 138 16 C156 14, 168 8, 180 6"
-                          fill="none"
-                          stroke="#0B5CAD"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                        />
-                        <circle cx="180" cy="6" r="3.5" fill="#003B70" />
-                      </svg>
-                    </div>
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#2997FF]">
+                          <row.icon className="h-4 w-4" />
+                        </div>
+                        <span>{row.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              ))}
+            </div>
 
-                    <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+            {/* Right Sticky Visual Stage */}
+            <div className="lg:sticky lg:top-28 lg:col-span-7">
+              <div className="relative overflow-hidden rounded-[32px] border border-white/12 bg-[#161617] p-6 shadow-2xl sm:p-8 lg:p-10">
+                <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#0071E3]/20 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
+
+                <AnimatePresence mode="wait">
+                  {activeChapter === 0 && (
+                    <motion.div
+                      key="stage-banking"
+                      initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -16, scale: 0.98 }}
+                      transition={{ duration: 0.45, ease: APPLE_EASE }}
+                      className="relative z-10 space-y-4"
+                    >
+                      <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A1A1A6]">
+                          Active Accounts
+                        </span>
+                        <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-medium text-emerald-300">
+                          2 Active
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                        <div>
+                          <p className="font-display text-base font-semibold text-white">
+                            Primary Savings
+                          </p>
+                          <p className="mt-1 font-mono text-xs text-[#86868B]">
+                            BN100048291
+                          </p>
+                        </div>
+                        <p className="font-display text-xl font-semibold text-[#2997FF] tabular-nums">
+                          ₹3,24,500.00
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                        <div>
+                          <p className="font-display text-base font-semibold text-white">
+                            Business Current
+                          </p>
+                          <p className="mt-1 font-mono text-xs text-[#86868B]">
+                            BN200091844
+                          </p>
+                        </div>
+                        <p className="font-display text-xl font-semibold text-emerald-400 tabular-nums">
+                          ₹1,58,450.00
+                        </p>
+                      </div>
+
+                      <div className="rounded-2xl border border-[#2997FF]/25 bg-[#0071E3]/10 p-4 text-xs text-[#A1A1A6]">
+                        <span className="font-semibold text-white">
+                          Kafka Saga Guarantee:
+                        </span>{" "}
+                        Every inter-account transfer validates, debits, and
+                        credits atomically with automatic rollback on failure.
+                      </div>
+                    </motion.div>
+                  )}
+
+                  {activeChapter === 1 && (
+                    <motion.div
+                      key="stage-visibility"
+                      initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -16, scale: 0.98 }}
+                      transition={{ duration: 0.45, ease: APPLE_EASE }}
+                      className="relative z-10 space-y-5"
+                    >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-medium text-slate-500">
-                          Account Mix
-                        </span>
-                        <span className="font-mono text-[11px] font-semibold text-brand-navy">
-                          ₹4.82L
+                        <div>
+                          <p className="text-xs font-medium text-[#86868B]">
+                            Monthly Settlement Activity
+                          </p>
+                          <p className="mt-1 font-display text-3xl font-semibold text-white tabular-nums">
+                            ₹6,42,000
+                          </p>
+                        </div>
+                        <span className="rounded-full bg-[#0071E3]/20 px-3 py-1 text-xs font-medium text-[#2997FF]">
+                          +14.2% MoM
                         </span>
                       </div>
-                      <div className="mt-3 space-y-2.5">
-                        <div>
-                          <div className="mb-1 flex justify-between text-[11px]">
-                            <span className="font-medium text-brand-navy">Savings</span>
-                            <span className="font-mono text-slate-500">67%</span>
+
+                      <div className="grid h-40 grid-cols-7 items-end gap-3 border-b border-white/10 pb-3">
+                        {[
+                          { day: "Mon", pct: 44, val: "₹62k" },
+                          { day: "Tue", pct: 68, val: "₹94k" },
+                          { day: "Wed", pct: 52, val: "₹74k" },
+                          { day: "Thu", pct: 82, val: "₹1.1L" },
+                          { day: "Fri", pct: 64, val: "₹88k" },
+                          { day: "Sat", pct: 95, val: "₹1.3L" },
+                          { day: "Sun", pct: 76, val: "₹84k" },
+                        ].map((bar, i) => (
+                          <div
+                            key={bar.day}
+                            className="group flex h-full flex-col items-center justify-end gap-2"
+                          >
+                            <span className="text-[10px] font-medium text-[#A1A1A6] opacity-0 transition-opacity group-hover:opacity-100">
+                              {bar.val}
+                            </span>
+                            <div className="flex h-28 w-full items-end">
+                              <motion.div
+                                initial={{ height: 0 }}
+                                animate={{ height: `${bar.pct}%` }}
+                                transition={{
+                                  duration: 0.7,
+                                  delay: i * 0.05,
+                                  ease: APPLE_EASE,
+                                }}
+                                className="w-full rounded-t-xl bg-gradient-to-t from-[#0051A8] via-[#0071E3] to-[#64B5F6]"
+                              />
+                            </div>
+                            <span className="text-[11px] font-medium text-[#86868B]">
+                              {bar.day}
+                            </span>
                           </div>
-                          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                            <div className="h-full w-[67%] rounded-full bg-brand" />
+                        ))}
+                      </div>
+
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                          <div className="flex items-center justify-between text-xs text-[#A1A1A6]">
+                            <span>Savings</span>
+                            <span className="font-mono text-white">67%</span>
+                          </div>
+                          <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+                            <div className="h-full w-[67%] rounded-full bg-[#2997FF]" />
                           </div>
                         </div>
-                        <div>
-                          <div className="mb-1 flex justify-between text-[11px]">
-                            <span className="font-medium text-brand-navy">Current</span>
-                            <span className="font-mono text-slate-500">33%</span>
+                        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                          <div className="flex items-center justify-between text-xs text-[#A1A1A6]">
+                            <span>Current</span>
+                            <span className="font-mono text-white">33%</span>
                           </div>
-                          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                            <div className="h-full w-[33%] rounded-full bg-brand-navy" />
+                          <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+                            <div className="h-full w-[33%] rounded-full bg-emerald-400" />
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
-                </div>
+                    </motion.div>
+                  )}
+
+                  {activeChapter === 2 && (
+                    <motion.div
+                      key="stage-concierge"
+                      initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -16, scale: 0.98 }}
+                      transition={{ duration: 0.45, ease: APPLE_EASE }}
+                      className="relative z-10 space-y-4"
+                    >
+                      <div className="flex justify-end">
+                        <div className="rounded-3xl rounded-br-md bg-[#0071E3] px-4 py-2.5 text-xs font-medium text-white shadow-sm">
+                          What is my daily transfer limit?
+                        </div>
+                      </div>
+
+                      <div className="flex items-start gap-3">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#2997FF]">
+                          <Brain className="h-4 w-4" />
+                        </div>
+                        <div className="flex-1 rounded-3xl rounded-tl-md border border-white/10 bg-white/[0.05] p-5">
+                          <div className="mb-2 flex items-center gap-2">
+                            <span className="text-xs font-semibold text-white">
+                              BankNova Concierge
+                            </span>
+                            <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-medium text-emerald-300">
+                              Policy Verified
+                            </span>
+                          </div>
+                          <p className="text-xs leading-relaxed text-[#D1D1D6] sm:text-[13px]">
+                            Verified BankNova customers have a daily outbound
+                            transfer limit of{" "}
+                            <strong className="text-white">₹1,00,000</strong>{" "}
+                            across savings accounts.
+                          </p>
+                          <div className="mt-3.5 rounded-xl border border-white/10 border-l-2 border-l-[#2997FF] bg-black/40 px-3 py-2 text-[11px]">
+                            <p className="font-semibold text-[#2997FF]">
+                              [1] Transfer Limits Policy
+                            </p>
+                            <p className="mt-0.5 text-[#86868B]">
+                              Section 2.1 — Standard KYC verified daily cap…
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
-          </motion.div>
+          </div>
+        </div>
+      </section>
 
-          {/* Showcase 3: AI Concierge */}
-          <motion.div
-            variants={featureStagger.item.variants}
-            className="grid items-center gap-12 lg:grid-cols-2"
-          >
-            <div>
-              <Badge variant="navy" className="mb-4">
-                RAG AI Concierge
-              </Badge>
-              <h2 className="font-outfit text-3xl font-semibold tracking-tight text-brand-navy sm:text-4xl">
-                Chat with your policy-grounded banking advisor
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-slate-500">
-                BankNova Concierge uses retrieval-augmented generation (RAG) to
-                answer fee schedules, transfer limits, loan FAQs, and KYC
-                questions — with verifiable policy citations every time.
-              </p>
-              <div className="mt-6 space-y-3.5">
-                {[
-                  { icon: MessageSquare, text: "Conversational guidance tailored to banking" },
-                  { icon: BookOpen, text: "Grounded directly in official fee & limit docs" },
-                  { icon: Shield, text: "Explicit source citations — zero generic guesswork" },
-                ].map((row) => (
-                  <div key={row.text} className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-brand-navy">
-                      <row.icon className="h-4 w-4" />
-                    </div>
-                    <span className="text-sm font-medium text-slate-600">
-                      {row.text}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+      {/* ACT 4 — Apple-Style Compact Bento Grid ("Built for every financial goal") */}
+      <section className="bg-[#F5F5F7] py-24 lg:py-28">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <AppleReveal className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0071E3]">
+              Capabilities
+            </p>
+            <h2 className="mt-3 font-display text-4xl font-semibold tracking-[-0.035em] text-[#1D1D1F] sm:text-5xl">
+              Built for every financial goal.
+            </h2>
+            <p className="mt-3.5 text-base text-[#6E6E73] sm:text-lg">
+              Whether you are saving, transferring, borrowing, or verifying
+              policy.
+            </p>
+          </AppleReveal>
 
-            <div className="rounded-3xl border border-slate-200/80 bg-gradient-to-br from-slate-100/80 to-brand-soft/60 p-6 shadow-card sm:p-8">
-              <div className="space-y-3.5 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
-                <div className="flex justify-end">
-                  <div className="rounded-2xl rounded-br-sm bg-brand px-3.5 py-2 text-xs font-medium text-white shadow-xs">
-                    What is my daily transfer limit?
+          <AppleStagger className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-6">
+            {/* Wide Bento 1: Everyday banking */}
+            <AppleStaggerItem className="md:col-span-4">
+              <div className="apple-bento-card group relative flex h-full flex-col justify-between overflow-hidden bg-gradient-to-br from-white via-white to-[#F0F7FF] p-6 sm:p-7">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#EBF4FF] text-[#0071E3] transition-transform duration-300 group-hover:scale-105">
+                    <Calculator className="h-4 w-4" />
                   </div>
+                  <span className="rounded-full border border-black/[0.06] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#6E6E73]">
+                    Savings &amp; Current
+                  </span>
                 </div>
-                <div className="flex items-start gap-2.5">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-sky-200">
+                <div className="mt-5">
+                  <h3 className="font-display text-xl font-semibold tracking-[-0.025em] text-[#1D1D1F]">
+                    Everyday banking
+                  </h3>
+                  <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#6E6E73]">
+                    Open accounts, monitor real-time balances, and manage
+                    instant deposits inside one serene workspace.
+                  </p>
+                </div>
+              </div>
+            </AppleStaggerItem>
+
+            {/* Dark Obsidian Bento 2: Reliable transfers */}
+            <AppleStaggerItem className="md:col-span-2">
+              <div className="bank-card-navy group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] p-6 text-white shadow-elevated transition-transform duration-500 hover:-translate-y-1 sm:p-7">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/12 text-[#64B5F6] transition-transform duration-300 group-hover:scale-105">
+                    <Landmark className="h-4 w-4" />
+                  </div>
+                  <span className="rounded-full border border-emerald-400/25 bg-emerald-400/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                    Atomic Saga
+                  </span>
+                </div>
+                <div className="mt-5">
+                  <h3 className="font-display text-xl font-semibold tracking-[-0.025em] text-white">
+                    Reliable transfers
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/70">
+                    Kafka saga orchestration with transparent settlement states.
+                  </p>
+                </div>
+              </div>
+            </AppleStaggerItem>
+
+            {/* Bento 3: Loan clarity */}
+            <AppleStaggerItem className="md:col-span-2">
+              <div className="apple-bento-card group flex h-full flex-col justify-between p-6 sm:p-7">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F5F5F7] text-[#0071E3] transition-colors duration-300 group-hover:bg-[#0071E3] group-hover:text-white">
+                    <Target className="h-4 w-4" />
+                  </div>
+                  <span className="font-mono text-[11px] font-semibold text-[#0071E3]">
+                    Live EMI
+                  </span>
+                </div>
+                <div className="mt-5">
+                  <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+                    Loan clarity
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#6E6E73]">
+                    Estimate monthly EMIs, apply, and track underwriting live.
+                  </p>
+                </div>
+              </div>
+            </AppleStaggerItem>
+
+            {/* Wide Bento 4: RAG AI Concierge */}
+            <AppleStaggerItem className="md:col-span-4">
+              <div className="apple-bento-card group relative flex h-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#FBFBFD] via-white to-[#F0F7FF] p-6 sm:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="ai-glow-ring flex h-10 w-10 items-center justify-center rounded-2xl text-[#0071E3] transition-transform duration-300 group-hover:scale-105">
                     <Brain className="h-4 w-4" />
                   </div>
-                  <div className="flex-1 rounded-2xl rounded-tl-sm border border-slate-200/80 bg-slate-50/70 p-3.5">
-                    <div className="mb-1.5 flex items-center gap-2">
-                      <span className="text-xs font-semibold text-brand-navy">
-                        Concierge
-                      </span>
-                      <Badge variant="success" className="px-2 py-0 text-[10px]">
-                        Policy Verified
-                      </Badge>
-                    </div>
-                    <p className="text-xs leading-relaxed text-slate-600">
-                      Verified BankNova customers have a daily outbound transfer
-                      limit of <strong className="text-brand-navy">₹1,00,000</strong>{" "}
-                      across savings accounts.
-                    </p>
-                    <div className="mt-2.5 rounded-lg border border-slate-200 border-l-2 border-l-brand bg-white px-2.5 py-1.5 text-[11px]">
-                      <p className="font-semibold text-brand">
-                        [1] Transfer Limits Policy
-                      </p>
-                      <p className="text-slate-400">
-                        Section 2.1 — Standard KYC verified daily cap…
-                      </p>
-                    </div>
-                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0071E3]/15 bg-white px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#0051A8]">
+                    <Sparkles className="h-3 w-3 text-[#0071E3]" />
+                    [1] policy-verified.md
+                  </span>
+                </div>
+                <div className="mt-5">
+                  <h3 className="font-display text-xl font-semibold tracking-[-0.025em] text-[#1D1D1F]">
+                    RAG AI Concierge
+                  </h3>
+                  <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#6E6E73]">
+                    Policy-grounded answers on fees, KYC, and transfer limits —
+                    complete with verifiable source citations every time.
+                  </p>
                 </div>
               </div>
-            </div>
-          </motion.div>
-        </div>
-      </motion.section>
+            </AppleStaggerItem>
 
-      {/* What we believe */}
-      <motion.section
-        ref={beliefsSectionAnim.ref}
-        variants={beliefsSectionAnim.variants}
-        initial={beliefsSectionAnim.initial}
-        animate={beliefsSectionAnim.animate}
-        className="border-t border-slate-200/80 bg-white py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-14 text-center">
-            <Badge variant="default" className="mb-3">
-              Our Philosophy
-            </Badge>
-            <h2 className="font-outfit text-3xl font-semibold text-brand-navy sm:text-4xl">
-              Built on <FlipText className="text-brand">banking-grade</FlipText> principles
-            </h2>
-          </div>
-
-          <motion.div
-            ref={beliefsStagger.container.ref}
-            variants={beliefsStagger.container.variants}
-            initial={beliefsStagger.container.initial}
-            animate={beliefsStagger.container.animate}
-            className="grid gap-8 md:grid-cols-3"
-          >
-            {[
-              {
-                title: "Clarity should be universal",
-                desc: "Everyone deserves clear answers on fees, limits, and products — not buried PDFs.",
-                points: [
-                  "RAG AI democratizes policy expertise",
-                  "Simple tools for complex money moves",
-                ],
-              },
-              {
-                title: "Reliable systems build trust",
-                desc: "Transfers and balances must settle accurately every single time.",
-                points: [
-                  "Saga orchestration across microservices",
-                  "JWT + OAuth 2.0 security by default",
-                ],
-              },
-              {
-                title: "Privacy is non-negotiable",
-                desc: "Your financial data stays protected behind enterprise controls.",
-                points: [
-                  "Strict role-based customer & admin isolation",
-                  "Zero selling of personal financial data",
-                ],
-              },
-            ].map((belief) => (
-              <motion.div
-                key={belief.title}
-                variants={beliefsStagger.item.variants}
-                className="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-6"
-              >
-                <h3 className="font-outfit text-lg font-semibold text-brand-navy">
-                  {belief.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                  {belief.desc}
-                </p>
-                <ul className="mt-4 space-y-2 text-sm text-slate-600">
-                  {belief.points.map((point) => (
-                    <li key={point} className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-green" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* How it works */}
-      <motion.section
-        ref={howItWorksAnim.ref}
-        variants={howItWorksAnim.variants}
-        initial={howItWorksAnim.initial}
-        animate={howItWorksAnim.animate}
-        className="py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-14 text-center">
-            <h2 className="font-outfit text-3xl font-semibold text-brand-navy sm:text-4xl">
-              Three <FlipText className="text-brand">steps</FlipText>. One{" "}
-              <FlipText className="text-brand" delay={220}>
-                unified platform
-              </FlipText>
-              .
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-base text-slate-500 sm:text-lg">
-              Streamlined digital onboarding designed for speed and security.
-            </p>
-          </div>
-
-          <motion.div
-            ref={stepsStagger.container.ref}
-            variants={stepsStagger.container.variants}
-            initial={stepsStagger.container.initial}
-            animate={stepsStagger.container.animate}
-            className="grid gap-6 md:grid-cols-3"
-          >
-            {[
-              {
-                step: "01",
-                icon: ShieldCheck,
-                color: "#0B5CAD",
-                bg: "bg-brand-soft",
-                title: "Create your profile",
-                desc: "Register with email or Sign in with Google, then access your encrypted dashboard.",
-              },
-              {
-                step: "02",
-                icon: Wallet,
-                color: "#0D9488",
-                bg: "bg-teal-50",
-                title: "Bank with confidence",
-                desc: "Open accounts, deposit funds, apply for loans, and transfer with saga reliability.",
-              },
-              {
-                step: "03",
-                icon: Brain,
-                color: "#003B70",
-                bg: "bg-slate-100",
-                title: "Ask the AI Concierge",
-                desc: "Get RAG-grounded answers on fees, limits, loans, and KYC — with citations.",
-              },
-            ].map((step) => (
-              <motion.div
-                key={step.title}
-                variants={stepsStagger.item.variants}
-                className="rounded-2xl border border-slate-200/80 bg-white p-7 text-center shadow-card"
-              >
-                <div className="mb-4 flex items-center justify-center">
-                  <div
-                    className={`flex h-14 w-14 items-center justify-center rounded-2xl ${step.bg}`}
-                  >
-                    <step.icon className="h-7 w-7" style={{ color: step.color }} />
+            {/* Bento 5: Enterprise security */}
+            <AppleStaggerItem className="md:col-span-3">
+              <div className="apple-bento-card group flex h-full flex-col justify-between p-6 sm:p-7">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 transition-transform duration-300 group-hover:scale-105">
+                    <ShieldCheck className="h-4 w-4" />
                   </div>
+                  <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
+                    JWT · OAuth 2.0
+                  </span>
                 </div>
-                <span className="font-mono text-xs font-semibold text-brand">
-                  STEP {step.step}
-                </span>
-                <h3 className="mt-1.5 font-outfit text-xl font-semibold text-brand-navy">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                  {step.desc}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </motion.section>
+                <div className="mt-5">
+                  <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+                    Enterprise security
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#6E6E73]">
+                    JWT sessions, refresh tokens, immutable audit logging, and
+                    Sign in with Google protected by default.
+                  </p>
+                </div>
+              </div>
+            </AppleStaggerItem>
 
-      {/* Impact by the Numbers */}
-      <section className="border-y border-slate-200/80 bg-white px-4 py-20 sm:px-6 lg:px-8">
-        <motion.div
-          className="mx-auto max-w-7xl"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={containerVariants}
-        >
-          <motion.div variants={itemVariants} className="mb-14 text-center">
-            <h2 className="font-outfit text-3xl font-semibold text-brand-navy sm:text-4xl">
-              Impact by the Numbers
+            {/* Bento 6: Instant insights */}
+            <AppleStaggerItem className="md:col-span-3">
+              <div className="apple-bento-card group flex h-full flex-col justify-between p-6 sm:p-7">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#EBF4FF] text-[#0071E3] transition-transform duration-300 group-hover:scale-105">
+                    <Zap className="h-4 w-4" />
+                  </div>
+                  <span className="font-mono text-[11px] font-medium text-[#86868B]">
+                    Sub-second RAG
+                  </span>
+                </div>
+                <div className="mt-5">
+                  <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+                    Instant insights
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#6E6E73]">
+                    Get verified policy answers in seconds instead of digging
+                    through dense manuals or waiting on support.
+                  </p>
+                </div>
+              </div>
+            </AppleStaggerItem>
+          </AppleStagger>
+        </div>
+      </section>
+
+      {/* ACT 5 — Impact by the Numbers */}
+      <section className="bg-white py-28 lg:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AppleReveal className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-4xl font-semibold tracking-[-0.035em] text-[#1D1D1F] sm:text-5xl">
+              Scale you can measure.
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-base text-slate-500 sm:text-lg">
-              Enterprise scale from customers who bank — and ask smarter
+            <p className="mt-4 text-base text-[#6E6E73] sm:text-lg">
+              Enterprise performance for customers who bank — and ask smarter
               questions — with BankNova.
             </p>
-          </motion.div>
+          </AppleReveal>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <AppleStagger className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {statistics.map((stat) => (
-              <motion.div key={stat.label} variants={itemVariants}>
-                <Card className="group p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-elevated">
-                  <div className="mb-4 flex justify-center">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                      {stat.icon}
-                    </div>
-                  </div>
+              <AppleStaggerItem key={stat.label}>
+                <div className="rounded-[28px] border border-black/[0.06] bg-[#FBFBFD] p-8 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated">
                   <Counter
                     targetValue={stat.numericValue}
                     suffix={stat.suffix}
-                    duration={2400}
-                    className="font-outfit mb-1.5 text-3xl font-semibold text-brand-navy tabular-nums sm:text-4xl"
+                    duration={2200}
+                    className="font-display text-4xl font-semibold tracking-[-0.04em] text-[#1D1D1F] tabular-nums sm:text-5xl"
                   />
-                  <div className="font-outfit text-base font-semibold text-slate-700">
+                  <div className="mt-3 text-base font-semibold text-[#1D1D1F]">
                     {stat.label}
                   </div>
-                  <div className="mt-1 text-xs text-slate-500">
+                  <div className="mt-1 text-xs leading-relaxed text-[#6E6E73]">
                     {stat.description}
                   </div>
-                </Card>
-              </motion.div>
+                </div>
+              </AppleStaggerItem>
             ))}
-          </div>
-        </motion.div>
+          </AppleStagger>
+        </div>
       </section>
 
-      {/* Capabilities Grid */}
-      <motion.section
-        ref={useCasesAnim.ref}
-        variants={useCasesAnim.variants}
-        initial={useCasesAnim.initial}
-        animate={useCasesAnim.animate}
-        className="py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-14 text-center">
-            <h2 className="font-outfit text-3xl font-semibold text-brand-navy sm:text-4xl">
-              Built for every <FlipText className="text-brand">financial goal</FlipText>
-            </h2>
-            <p className="mt-3 text-base text-slate-500 sm:text-lg">
-              Whether you are saving, transferring, borrowing, or verifying policy.
-            </p>
+      {/* ACT 6 — Three Steps + Philosophy */}
+      <section className="bg-[#F5F5F7] py-28">
+        <div className="mx-auto max-w-7xl space-y-24 px-4 sm:px-6 lg:px-8">
+          <div>
+            <AppleReveal className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0071E3]">
+                How it works
+              </p>
+              <h2 className="mt-3 font-display text-4xl font-semibold tracking-[-0.035em] text-[#1D1D1F] sm:text-5xl">
+                Three steps. One unified platform.
+              </h2>
+              <p className="mt-4 text-base text-[#6E6E73] sm:text-lg">
+                Streamlined digital onboarding designed for speed, security, and
+                immediate clarity.
+              </p>
+            </AppleReveal>
+
+            <div className="relative mt-16">
+              {/* Connecting rail on desktop */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[16.66%] right-[16.66%] top-14 hidden h-px bg-gradient-to-r from-[#0071E3]/20 via-[#0071E3]/50 to-[#0071E3]/20 md:block"
+              />
+
+              <AppleStagger className="grid gap-6 md:grid-cols-3">
+                {[
+                  {
+                    step: "01",
+                    tag: "~60 seconds",
+                    icon: ShieldCheck,
+                    title: "Create your profile",
+                    desc: "Register with email or Sign in with Google, then step straight into your encrypted dashboard.",
+                  },
+                  {
+                    step: "02",
+                    tag: "Zero paperwork",
+                    icon: Wallet,
+                    title: "Bank with confidence",
+                    desc: "Open accounts, deposit funds, apply for loans, and transfer with saga-backed reliability.",
+                  },
+                  {
+                    step: "03",
+                    tag: "Policy-cited AI",
+                    icon: Brain,
+                    title: "Ask the AI Concierge",
+                    desc: "Get RAG-grounded answers on fees, limits, loans, and KYC — with verifiable citations.",
+                  },
+                ].map((step) => (
+                  <AppleStaggerItem key={step.title}>
+                    <div className="apple-bento-card group relative flex h-full flex-col justify-between overflow-hidden p-8">
+                      {/* Oversized architectural step numeral */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-6 top-4 font-display text-6xl font-semibold tracking-[-0.05em] text-black/[0.04] transition-colors duration-300 group-hover:text-[#0071E3]/[0.08]"
+                      >
+                        {step.step}
+                      </span>
+
+                      <div className="relative z-10">
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EBF4FF] text-[#0071E3] shadow-xs transition-all duration-300 group-hover:scale-105 group-hover:bg-[#0071E3] group-hover:text-white">
+                            <step.icon className="h-5 w-5" />
+                          </div>
+                          <span className="rounded-full border border-black/[0.06] bg-[#F5F5F7] px-3 py-1 text-[11px] font-medium text-[#6E6E73]">
+                            {step.tag}
+                          </span>
+                        </div>
+
+                        <p className="mt-7 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0071E3]">
+                          Step {step.step}
+                        </p>
+                        <h3 className="mt-1.5 font-display text-2xl font-semibold tracking-[-0.025em] text-[#1D1D1F]">
+                          {step.title}
+                        </h3>
+                        <p className="mt-2.5 text-[15px] leading-relaxed text-[#6E6E73]">
+                          {step.desc}
+                        </p>
+                      </div>
+                    </div>
+                  </AppleStaggerItem>
+                ))}
+              </AppleStagger>
+            </div>
           </div>
 
-          <motion.div
-            ref={useCasesStagger.container.ref}
-            variants={useCasesStagger.container.variants}
-            initial={useCasesStagger.container.initial}
-            animate={useCasesStagger.container.animate}
-            className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-          >
-            {[
-              {
-                icon: Calculator,
-                title: "Everyday banking",
-                desc: "Open accounts, monitor balances, and manage deposits in one clean workspace.",
-              },
-              {
-                icon: Landmark,
-                title: "Reliable transfers",
-                desc: "Move money with Kafka saga orchestration and transparent settlement statuses.",
-              },
-              {
-                icon: Target,
-                title: "Loan clarity",
-                desc: "Estimate monthly EMIs, submit applications, and track underwriting live.",
-              },
-              {
-                icon: Brain,
-                title: "RAG AI Concierge",
-                desc: "Policy-grounded answers on fees, KYC, and transfer limits with citations.",
-              },
-              {
-                icon: ShieldCheck,
-                title: "Enterprise security",
-                desc: "JWT sessions, refresh tokens, audit logging, and Sign in with Google.",
-              },
-              {
-                icon: Zap,
-                title: "Instant insights",
-                desc: "Get verified policy answers in seconds instead of digging through manuals.",
-              },
-            ].map((item) => (
-              <motion.div key={item.title} variants={useCasesStagger.item.variants}>
-                <Card className="feature-card-dark h-full p-6">
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
-                    <item.icon className="h-5 w-5" />
+          <div>
+            <AppleReveal className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0071E3]">
+                Our Philosophy
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[#1D1D1F] sm:text-4xl">
+                Built on banking-grade principles.
+              </h2>
+            </AppleReveal>
+
+            <AppleStagger className="mt-12 grid gap-6 md:grid-cols-3">
+              {[
+                {
+                  title: "Clarity should be universal",
+                  desc: "Everyone deserves clear answers on fees, limits, and products — not buried PDFs.",
+                  points: [
+                    "RAG AI democratizes policy expertise",
+                    "Simple tools for complex money moves",
+                  ],
+                },
+                {
+                  title: "Reliable systems build trust",
+                  desc: "Transfers and balances must settle accurately every single time.",
+                  points: [
+                    "Saga orchestration across microservices",
+                    "JWT + OAuth 2.0 security by default",
+                  ],
+                },
+                {
+                  title: "Privacy is non-negotiable",
+                  desc: "Your financial data stays protected behind enterprise controls.",
+                  points: [
+                    "Strict role-based customer & admin isolation",
+                    "Zero selling of personal financial data",
+                  ],
+                },
+              ].map((belief) => (
+                <AppleStaggerItem key={belief.title}>
+                  <div className="h-full rounded-[28px] border border-black/[0.06] bg-white p-8 shadow-card">
+                    <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+                      {belief.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#6E6E73]">
+                      {belief.desc}
+                    </p>
+                    <ul className="mt-5 space-y-2.5 text-sm text-[#1D1D1F]/80">
+                      {belief.points.map((point) => (
+                        <li key={point} className="flex items-center gap-2.5">
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <h3 className="font-outfit text-lg font-semibold text-brand-navy">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                    {item.desc}
-                  </p>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* Final Executive CTA */}
-      <motion.section
-        ref={ctaAnim.ref}
-        variants={ctaAnim.variants}
-        initial={ctaAnim.initial}
-        animate={ctaAnim.animate}
-        className="px-4 pb-20 sm:px-6 lg:px-8"
-      >
-        <div className="bank-card-navy mx-auto max-w-6xl overflow-hidden rounded-3xl px-6 py-14 text-center text-white shadow-bank-card sm:px-12 sm:py-16">
-          <h2 className="font-outfit text-3xl font-semibold tracking-tight sm:text-4xl">
-            Take control of your finances today
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-sky-100/80 sm:text-lg">
-            Join customers who bank securely and get verifiable, policy-grounded
-            answers from BankNova Concierge.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-            <Button
-              size="lg"
-              className="bg-white px-8 text-brand-navy hover:bg-sky-50"
-              onClick={() => setLocation(dashboardHref)}
-            >
-              {user ? "Explore Dashboard" : "Open an Account"}
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button
-              size="lg"
-              variant="secondary"
-              className="border-white/20 bg-white/10 px-8 text-white hover:bg-white/20 hover:text-white"
-              onClick={() => setLocation(assistantHref)}
-            >
-              <Sparkles className="h-4 w-4 text-sky-300" />
-              {user ? "Open AI Concierge" : "Try AI Concierge"}
-            </Button>
+                </AppleStaggerItem>
+              ))}
+            </AppleStagger>
           </div>
-          {!user && (
-            <p className="mt-6 text-sm text-sky-200/75">
-              Already have an account?{" "}
-              <Link href="/login" className="font-semibold text-white underline-offset-4 hover:underline">
-                Sign in
-              </Link>
-            </p>
-          )}
         </div>
-      </motion.section>
+      </section>
+
+      {/* ACT 7 — Final Obsidian Executive CTA */}
+      <section className="bg-white px-4 py-24 sm:px-6 lg:px-8">
+        <AppleReveal>
+          <div className="bank-card-navy relative mx-auto max-w-6xl overflow-hidden rounded-[36px] px-6 py-20 text-center text-white shadow-bank-card sm:px-14 sm:py-24">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#0071E3]/30 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-emerald-500/15 blur-3xl" />
+
+            <div className="relative z-10">
+              <h2 className="font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">
+                Take control of your finances today.
+              </h2>
+              <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
+                Join customers who bank securely and get verifiable,
+                policy-grounded answers from BankNova Concierge.
+              </p>
+              <div className="mt-10 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+                <Button
+                  size="lg"
+                  className="bg-white px-8 text-[#1D1D1F] hover:bg-white/90"
+                  onClick={() => setLocation(dashboardHref)}
+                >
+                  {user ? "Explore Dashboard" : "Open an Account"}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button
+                  size="lg"
+                  variant="secondary"
+                  className="border-white/15 bg-white/10 px-8 text-white hover:bg-white/20 hover:text-white"
+                  onClick={() => setLocation(assistantHref)}
+                >
+                  <Sparkles className="h-4 w-4 text-[#64B5F6]" />
+                  {user ? "Open AI Concierge" : "Try AI Concierge"}
+                </Button>
+              </div>
+              {!user && (
+                <p className="mt-7 text-sm text-white/60">
+                  Already have an account?{" "}
+                  <Link
+                    href="/login"
+                    className="font-medium text-white underline-offset-4 hover:underline"
+                  >
+                    Sign in
+                  </Link>
+                </p>
+              )}
+            </div>
+          </div>
+        </AppleReveal>
+      </section>
 
       <Footer />
     </div>

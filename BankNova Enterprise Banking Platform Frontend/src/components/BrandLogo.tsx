@@ -5,12 +5,12 @@ type BrandLogoProps = {
   className?: string;
   imgClassName?: string;
   textClassName?: string;
-  /** Use lighter wordmark colors on dark backgrounds (e.g. footer). */
+  /** Use lighter wordmark colors on dark backgrounds (e.g. obsidian panels). */
   variant?: "default" | "onDark";
   showTagline?: boolean;
 };
 
-/** BankNova mark + two-tone wordmark (Bank = dark blue, Nova = light blue). */
+/** BankNova mark + two-tone wordmark. */
 export function BrandLogo({
   className,
   imgClassName,
@@ -18,9 +18,9 @@ export function BrandLogo({
   variant = "default",
 }: BrandLogoProps) {
   const bankClass =
-    variant === "onDark" ? "text-[#7EB6E8]" : "text-brand-premium";
+    variant === "onDark" ? "text-white" : "text-[#1D1D1F]";
   const novaClass =
-    variant === "onDark" ? "text-[#B8D9F5]" : "text-brand";
+    variant === "onDark" ? "text-[#64B5F6]" : "text-[#0071E3]";
 
   return (
     <span
@@ -37,7 +37,7 @@ export function BrandLogo({
       />
       <span
         className={cn(
-          "font-outfit text-xl font-semibold tracking-tight leading-none",
+          "font-display text-xl font-semibold tracking-[-0.03em] leading-none",
           textClassName,
         )}
       >

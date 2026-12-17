@@ -4,25 +4,25 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium ring-offset-background transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[-0.01em] ring-offset-background transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-brand text-white shadow-sm shadow-brand/20 hover:bg-brand-premium hover:shadow-md hover:shadow-brand/20",
+          "bg-[#0071E3] text-white shadow-xs hover:bg-[#0077ED] hover:shadow-md hover:shadow-[#0071E3]/20",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+          "bg-[#D93025] text-white shadow-xs hover:bg-[#C5221F] hover:shadow-sm",
         outline:
-          "border border-slate-200/90 bg-white text-brand-navy shadow-xs hover:border-brand/30 hover:bg-brand-soft/60 hover:text-brand-premium",
+          "border border-black/[0.1] bg-white text-[#1D1D1F] shadow-xs hover:border-black/[0.18] hover:bg-[#F5F5F7]",
         secondary:
-          "border border-brand/15 bg-brand-soft text-brand-premium hover:bg-[#dceafb]",
-        ghost: "text-slate-600 hover:bg-slate-100 hover:text-brand-navy",
-        link: "text-brand underline-offset-4 hover:underline",
+          "border border-[#0071E3]/15 bg-[#EBF4FF] text-[#0051A8] hover:bg-[#DCEBFF]",
+        ghost: "text-[#6E6E73] hover:bg-black/[0.04] hover:text-[#1D1D1F]",
+        link: "text-[#0071E3] underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-lg px-3 text-xs",
-        lg: "h-12 rounded-xl px-7 text-sm font-semibold",
+        default: "h-10 px-5 py-2",
+        sm: "h-9 px-4 text-xs",
+        lg: "h-12 px-7 text-[15px] font-medium",
         icon: "h-10 w-10",
       },
     },
