@@ -340,7 +340,7 @@ export default function AdminDashboardPage() {
   ];
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#F5F5F7]">
+    <div className="apple-bg-workspace-admin min-h-[calc(100vh-4rem)]">
       <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         {/* Obsidian Executive Header */}
         <div className="bank-card-navy relative overflow-hidden rounded-[28px] p-7 text-white shadow-bank-card sm:p-9">

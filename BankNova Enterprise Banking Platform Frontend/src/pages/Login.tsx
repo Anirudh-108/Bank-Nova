@@ -97,9 +97,9 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-screen bg-[#F5F5F7] lg:grid-cols-12">
+    <div className="hero-gradient grid min-h-screen lg:h-screen lg:grid-cols-12 lg:overflow-hidden">
       {/* Left Obsidian Showcase Panel */}
-      <div className="bank-card-navy relative hidden flex-col justify-between overflow-hidden p-12 text-white lg:col-span-5 lg:flex xl:p-16">
+      <div className="apple-bg-dark relative hidden flex-col justify-between overflow-hidden p-10 text-white lg:col-span-5 lg:flex xl:p-14">
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#0071E3]/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-emerald-500/15 blur-3xl" />
 
@@ -153,9 +153,9 @@ export default function LoginPage() {
       </div>
 
       {/* Right Auth Form Panel */}
-      <div className="relative flex flex-col justify-center px-4 py-10 sm:px-8 lg:col-span-7">
+      <div className="relative flex flex-col justify-center px-4 py-5 sm:px-8 lg:col-span-7 lg:py-6">
         <div className="mx-auto w-full max-w-md">
-          <div className="mb-8 flex items-center justify-between lg:justify-end">
+          <div className="mb-4 flex items-center justify-between lg:justify-end">
             <Link href="/" className="lg:hidden">
               <BrandLogo imgClassName="h-8 w-8" textClassName="text-lg" />
             </Link>
@@ -173,28 +173,28 @@ export default function LoginPage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: APPLE_EASE }}
-            className="rounded-[28px] border border-black/[0.06] bg-white p-7 shadow-elevated sm:p-9"
+            className="rounded-[28px] border border-black/[0.06] bg-white p-6 shadow-elevated sm:p-7"
           >
-            <div className="mb-7">
+            <div className="mb-5">
               <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0071E3]">
                 <Sparkles className="h-3.5 w-3.5" />
                 Secure Sign In
               </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-[#1D1D1F]">
+              <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-[-0.03em] text-[#1D1D1F] sm:text-[28px]">
                 Welcome back.
               </h2>
-              <p className="mt-1.5 text-sm text-[#6E6E73]">
+              <p className="mt-1 text-sm text-[#6E6E73]">
                 Sign in to access your BankNova accounts and AI Concierge.
               </p>
             </div>
 
             {isMockAuthEnabled() && (
               <div
-                className="mb-6 rounded-2xl border border-amber-500/20 bg-amber-500/10 p-3.5 text-xs text-amber-900"
+                className="mb-4 rounded-2xl border border-amber-500/20 bg-amber-500/10 p-3 text-xs text-amber-900"
                 role="status"
               >
                 <p className="font-semibold">Demo Mode (Mock Auth Enabled)</p>
-                <div className="mt-2 space-y-1.5">
+                <div className="mt-1.5 space-y-1.5">
                   {MOCK_USERS.map((u) => (
                     <button
                       key={u.email}
@@ -203,7 +203,7 @@ export default function LoginPage() {
                         setEmail(u.email);
                         setPassword(u.password);
                       }}
-                      className="flex w-full items-center justify-between rounded-xl bg-white/85 px-3 py-2 text-left font-mono text-[11px] transition hover:bg-white"
+                      className="flex w-full items-center justify-between rounded-xl bg-white/85 px-3 py-1.5 text-left font-mono text-[11px] transition hover:bg-white"
                     >
                       <span>{u.email}</span>
                       <span className="font-sans font-semibold text-amber-700">
@@ -215,7 +215,7 @@ export default function LoginPage() {
               </div>
             )}
 
-            <form className="space-y-4" onSubmit={onSubmit}>
+            <form className="space-y-3" onSubmit={onSubmit}>
               <div className="space-y-1.5">
                 <Label htmlFor="email">Email address</Label>
                 <Input
@@ -319,7 +319,7 @@ export default function LoginPage() {
               </div>
             )}
 
-            <p className="mt-7 border-t border-black/[0.06] pt-5 text-center text-sm text-[#6E6E73]">
+            <p className="mt-5 border-t border-black/[0.06] pt-4 text-center text-sm text-[#6E6E73]">
               New to BankNova?{" "}
               <button
                 type="button"

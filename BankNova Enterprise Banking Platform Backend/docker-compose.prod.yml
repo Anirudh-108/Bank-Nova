@@ -165,6 +165,7 @@ services:
     environment:
       REDIS_HOST: redis
       JWT_SECRET: ${JWT_SECRET}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
       BANKNOVA_SERVICES_AUTH_URL: http://auth-service:8081
       BANKNOVA_SERVICES_ACCOUNT_URL: http://account-service:8082
       BANKNOVA_SERVICES_TRANSACTION_URL: http://transaction-service:8083

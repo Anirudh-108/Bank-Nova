@@ -53,9 +53,9 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="grid min-h-screen bg-[#F5F5F7] lg:grid-cols-12">
+    <div className="hero-gradient grid min-h-screen lg:h-screen lg:grid-cols-12 lg:overflow-hidden">
       {/* Left Obsidian Brand Panel */}
-      <div className="bank-card-navy relative hidden flex-col justify-between overflow-hidden p-12 text-white lg:col-span-5 lg:flex xl:p-16">
+      <div className="apple-bg-dark relative hidden flex-col justify-between overflow-hidden p-10 text-white lg:col-span-5 lg:flex xl:p-14">
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#0071E3]/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-emerald-500/15 blur-3xl" />
 
@@ -109,9 +109,9 @@ export default function RegisterPage() {
       </div>
 
       {/* Right Registration Card */}
-      <div className="relative flex flex-col justify-center px-4 py-10 sm:px-8 lg:col-span-7">
+      <div className="relative flex flex-col justify-center px-4 py-5 sm:px-8 lg:col-span-7 lg:py-6">
         <div className="mx-auto w-full max-w-md">
-          <div className="mb-8 flex items-center justify-between lg:justify-end">
+          <div className="mb-4 flex items-center justify-between lg:justify-end">
             <Link href="/" className="lg:hidden">
               <BrandLogo imgClassName="h-8 w-8" textClassName="text-lg" />
             </Link>
@@ -128,22 +128,22 @@ export default function RegisterPage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: APPLE_EASE }}
-            className="rounded-[28px] border border-black/[0.06] bg-white p-7 shadow-elevated sm:p-9"
+            className="rounded-[28px] border border-black/[0.06] bg-white p-6 shadow-elevated sm:p-7"
           >
-            <div className="mb-7">
+            <div className="mb-5">
               <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0071E3]">
                 <Sparkles className="h-3.5 w-3.5" />
                 New Customer Profile
               </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-[#1D1D1F]">
+              <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-[-0.03em] text-[#1D1D1F] sm:text-[28px]">
                 Create your account.
               </h2>
-              <p className="mt-1.5 text-sm text-[#6E6E73]">
+              <p className="mt-1 text-sm text-[#6E6E73]">
                 Join BankNova and start banking with clarity.
               </p>
             </div>
 
-            <form className="space-y-4" onSubmit={onSubmit}>
+            <form className="space-y-3" onSubmit={onSubmit}>
               <div className="space-y-1.5">
                 <Label htmlFor="fullName">Full name</Label>
                 <Input
@@ -243,7 +243,7 @@ export default function RegisterPage() {
               </Button>
             </form>
 
-            <p className="mt-7 border-t border-black/[0.06] pt-5 text-center text-sm text-[#6E6E73]">
+            <p className="mt-5 border-t border-black/[0.06] pt-4 text-center text-sm text-[#6E6E73]">
               Already have an account?{" "}
               <Link
                 href="/login"
