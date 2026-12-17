@@ -1,0 +1,4 @@
+# Copy to /etc/caddy/Caddyfile on your Oracle Cloud VM and replace with your DuckDNS domain
+banknova-api.duckdns.org {
+    reverse_proxy 127.0.0.1:8080
+}
