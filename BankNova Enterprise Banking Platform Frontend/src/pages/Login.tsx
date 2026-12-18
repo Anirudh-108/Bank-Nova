@@ -292,8 +292,7 @@ export default function LoginPage() {
                   <div className="absolute inset-x-0 top-1/2 h-px bg-black/[0.08]" />
                 </div>
 
-                {/* Keep Google iframe clipped so it cannot steal clicks from links below */}
-                <div className="relative z-0 mx-auto flex h-[44px] w-full max-w-[320px] flex-col items-center overflow-hidden">
+                <div className="relative z-0 flex min-h-[44px] w-full items-center justify-center py-0.5">
                   <GoogleLogin
                     onSuccess={(res) => void onGoogle(res.credential)}
                     onError={() =>

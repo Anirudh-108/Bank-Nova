@@ -16,6 +16,18 @@ export default defineConfig(({ mode }) => {
         "@": path.resolve(__dirname, "./src"),
       },
     },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            "react-vendor": ["react", "react-dom", "wouter"],
+            "motion-vendor": ["framer-motion"],
+            "query-vendor": ["@tanstack/react-query", "axios"],
+            "icons-vendor": ["lucide-react"],
+          },
+        },
+      },
+    },
     server: {
       port: 5173,
       proxy: {
