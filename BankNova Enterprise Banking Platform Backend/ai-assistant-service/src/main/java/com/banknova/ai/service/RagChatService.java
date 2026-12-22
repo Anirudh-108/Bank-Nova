@@ -99,7 +99,7 @@ public class RagChatService {
         } catch (Exception ex) {
             log.error("LLM generation failed", ex);
             throw new BusinessException(
-                    "AI generation failed. Check OPENAI_API_KEY in ai-assistant-service/.env",
+                    "AI generation failed. Check AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY in ai-assistant-service/.env",
                     HttpStatus.BAD_GATEWAY,
                     ApiErrorCodes.INTERNAL_ERROR
             );
