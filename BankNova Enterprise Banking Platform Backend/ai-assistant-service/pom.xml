@@ -85,10 +85,10 @@
             <version>3.2.0</version>
         </dependency>
 
-        <!-- Spring AI: chat + embeddings + pgvector + RAG advisor -->
+        <!-- Spring AI: Azure OpenAI chat + embeddings + pgvector + RAG advisor -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
-            <artifactId>spring-ai-starter-model-openai</artifactId>
+            <artifactId>spring-ai-starter-model-azure-openai</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.ai</groupId>

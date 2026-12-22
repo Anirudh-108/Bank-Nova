@@ -60,7 +60,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Void>> handleGenericException(Exception ex, HttpServletRequest request) {
         log.error("Unhandled error on {}", request.getRequestURI(), ex);
         String message = isLikelyLlmConfigError(ex)
-                ? "AI assistant is not configured. Set OPENAI_API_KEY in ai-assistant-service/.env"
+                ? "AI assistant is not configured. Set AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY in ai-assistant-service/.env"
                 : "An unexpected error occurred";
         return buildResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR,
@@ -76,12 +76,13 @@ public class GlobalExceptionHandler {
         Throwable cause = ex;
         while (cause != null) {
             String c = cause.getMessage() == null ? "" : cause.getMessage().toLowerCase();
-            if (c.contains("api key") || c.contains("openai") || c.contains("401") || c.contains("unauthorized")) {
+            if (c.contains("api key") || c.contains("openai") || c.contains("azure") || c.contains("endpoint")
+                    || c.contains("401") || c.contains("unauthorized")) {
                 return true;
             }
             cause = cause.getCause();
         }
-        return msg.contains("api key") || msg.contains("openai");
+        return msg.contains("api key") || msg.contains("openai") || msg.contains("azure") || msg.contains("endpoint");
     }
 
     private ResponseEntity<ApiResponse<Void>> buildResponse(

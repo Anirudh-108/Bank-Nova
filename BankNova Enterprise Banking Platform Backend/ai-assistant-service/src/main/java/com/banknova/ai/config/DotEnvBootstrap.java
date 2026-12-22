@@ -13,7 +13,8 @@ import java.util.stream.Stream;
 
 /**
  * Loads {@code ai-assistant-service/.env} into JVM system properties before Spring Boot starts
- * so {@code ${OPENAI_API_KEY}} placeholders resolve. OS env vars and existing system properties win.
+ * so {@code ${AZURE_OPENAI_API_KEY}} and {@code ${AZURE_OPENAI_ENDPOINT}} placeholders resolve.
+ * OS env vars and existing system properties win.
  */
 public final class DotEnvBootstrap {
 
